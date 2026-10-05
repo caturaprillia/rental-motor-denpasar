@@ -1,0 +1,118 @@
+---
+import { ChevronDown } from "lucide-astro";
+---
+
+<div class="relative shrink-0" data-language-switcher>
+  <button
+    id="language-toggle"
+    type="button"
+    class="flex h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-2.5 text-sm font-semibold text-gray-800 shadow-sm transition hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+    aria-label="Choose language"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="language-menu"
+  >
+    <img
+      id="language-current-flag"
+      src="/images/indonesia.jpg"
+      alt=""
+      width="28"
+      height="20"
+      class="h-5 w-7 rounded-sm border border-gray-200 object-cover"
+    />
+    <span id="language-current-code">ID</span>
+    <ChevronDown size={14} aria-hidden="true" class="text-gray-500" />
+  </button>
+
+  <div
+    id="language-menu"
+    class="absolute right-0 top-full z-[60] mt-2 hidden w-48 overflow-hidden rounded-lg border border-gray-200 bg-white p-1 shadow-xl"
+    role="menu"
+    aria-label="Select language"
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition hover:bg-blue-50"
+      role="menuitemradio"
+      aria-checked="true"
+      data-language-option="id"
+    >
+      <img src="/images/indonesia.jpg" alt="" width="28" height="20" class="h-5 w-7 rounded-sm border border-gray-200 object-cover" />
+      <span>Bahasa Indonesia</span>
+    </button>
+    <button
+      type="button"
+      class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition hover:bg-blue-50"
+      role="menuitemradio"
+      aria-checked="false"
+      data-language-option="en"
+    >
+      <img src="/images/english.jpg" alt="" width="28" height="20" class="h-5 w-7 rounded-sm border border-gray-200 object-cover" />
+      <span>English</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { applyLanguage } from "../utils/translations";
+
+  const languageToggle = document.querySelector<HTMLButtonElement>("#language-toggle");
+  const languageMenu = document.querySelector<HTMLDivElement>("#language-menu");
+  const currentFlag = document.querySelector<HTMLImageElement>("#language-current-flag");
+  const currentCode = document.querySelector<HTMLElement>("#language-current-code");
+  const languageOptions = document.querySelectorAll<HTMLButtonElement>("[data-language-option]");
+
+  function selectLanguage(language: "id" | "en") {
+    const flag = language === "en" ? "/images/english.jpg" : "/images/indonesia.jpg";
+
+    localStorage.setItem("site-language", language);
+    applyLanguage(language);
+
+    if (currentFlag) currentFlag.src = flag;
+    if (currentCode) currentCode.textContent = language.toUpperCase();
+
+    languageOptions.forEach((option) => {
+      option.setAttribute("aria-checked", String(option.dataset.languageOption === language));
+    });
+
+    languageToggle?.setAttribute("aria-label", language === "en" ? "Choose language" : "Pilih bahasa");
+    languageMenu?.setAttribute("aria-label", language === "en" ? "Select language" : "Pilih bahasa");
+    languageToggle?.setAttribute("aria-expanded", "false");
+    languageMenu?.classList.add("hidden");
+    window.dispatchEvent(new CustomEvent("site-language-change", { detail: { language } }));
+  }
+
+  const savedLanguage = localStorage.getItem("site-language") === "en" ? "en" : "id";
+  selectLanguage(savedLanguage);
+
+  languageToggle?.addEventListener("click", () => {
+    const isOpen = languageToggle.getAttribute("aria-expanded") === "true";
+    languageToggle.setAttribute("aria-expanded", String(!isOpen));
+    languageMenu?.classList.toggle("hidden", isOpen);
+  });
+
+  languageOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      const language = option.dataset.languageOption;
+
+      if (language === "id" || language === "en") {
+        selectLanguage(language);
+      }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !event.target.parentElement?.closest("[data-language-switcher]")) {
+      languageToggle?.setAttribute("aria-expanded", "false");
+      languageMenu?.classList.add("hidden");
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      languageToggle?.setAttribute("aria-expanded", "false");
+      languageMenu?.classList.add("hidden");
+      languageToggle?.focus();
+    }
+  });
+</script>

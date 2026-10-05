@@ -1,0 +1,169 @@
+---
+import { Bike, MapPin, Phone, Mail, Instagram } from "lucide-astro";
+---
+
+<footer class="bg-blue-900 text-white">
+  <div class="mx-auto max-w-7xl px-5 py-14 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-2">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+            <Bike size={22} />
+          </div>
+
+          <div>
+            <span class="block text-lg font-bold">
+              Rental Motor
+            </span>
+            <span class="block text-xs text-gray-400">
+              Denpasar
+            </span>
+          </div>
+        </a>
+
+        <p class="mt-5 max-w-sm text-sm leading-6 text-gray-400">
+          Rental motor di Denpasar untuk membantu perjalananmu menjelajahi
+          Bali dengan lebih mudah dan nyaman.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider">
+          Navigasi
+        </h2>
+
+        <ul class="mt-5 space-y-3 text-sm text-gray-400">
+          <li>
+            <a href="/" class="transition hover:text-white">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="/motor" class="transition hover:text-white">
+              Daftar Motor
+            </a>
+          </li>
+
+          <li>
+            <a href="/#harga" class="transition hover:text-white">
+              Harga Rental
+            </a>
+          </li>
+
+          <li>
+            <a href="/#cara-sewa" class="transition hover:text-white">
+              Cara Sewa
+            </a>
+          </li>
+
+          <li>
+            <a href="/#faq" class="transition hover:text-white">
+              FAQ
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div id="kontak">
+        <h2 class="text-sm font-semibold uppercase tracking-wider">
+          Hubungi Kami
+        </h2>
+
+        <ul class="mt-5 space-y-4 text-sm text-gray-400">
+
+          <li class="flex gap-3">
+            <MapPin size={18} class="mt-0.5 shrink-0" />
+
+            <span>
+              Denpasar, Bali, Indonesia
+            </span>
+          </li>
+
+          <li class="flex gap-3">
+            <Phone size={18} class="mt-0.5 shrink-0" />
+
+            <a
+              href="https://wa.me/6281234567890"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition hover:text-white"
+            >
+              WhatsApp
+            </a>
+          </li>
+
+          <li class="flex gap-3">
+            <Mail size={18} class="mt-0.5 shrink-0" />
+
+            <a
+              href="mailto:hello@rentalmotordenpasar.com"
+              class="transition hover:text-white"
+            >
+              hello@rentalmotordenpasar.com
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider">
+          Ikuti Kami
+        </h2>
+
+        <p class="mt-5 text-sm leading-6 text-gray-400">
+          Dapatkan informasi terbaru mengenai motor dan layanan rental kami.
+        </p>
+
+        <a
+          href="#"
+          class="mt-5 inline-flex items-center gap-2 text-sm text-gray-300 transition hover:text-white"
+        >
+          <Instagram size={18} />
+          Instagram
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div
+      class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>
+        © {new Date().getFullYear()} Rental Motor Denpasar. Hak cipta dilindungi.
+      </p>
+
+      <div class="flex gap-5">
+        <a href="/privacy-policy" class="transition hover:text-white">
+          Privacy Policy
+        </a>
+
+        <a href="/terms" class="transition hover:text-white">
+          Terms
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a
+    href="https://wa.me/6281234567890"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat melalui WhatsApp"
+    title="Chat melalui WhatsApp"
+    class="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg transition hover:scale-105 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6"
+  >
+    <img
+      src="/images/whatsapp.png"
+      alt=""
+      width="36"
+      height="36"
+      class="h-9 w-9 object-contain"
+    />
+  </a>
+</footer>

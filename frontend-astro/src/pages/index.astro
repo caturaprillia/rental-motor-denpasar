@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+
+import AreaServices from "../components/AreaServices.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import WhyChooseUs from "../components/WhyChooseUs.astro";
+import FeaturedMotors from "../components/FeaturedMotors.astro";
+import Footer from "../components/Footer.astro";
+import HowToRent from "../components/HowToRent.astro";
+import FAQ from "../components/FAQ.astro";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Rental motor Denpasar untuk kebutuhan perjalanan di Bali. Temukan berbagai pilihan motor dengan proses booking yang mudah dan cepat."
+    />
+
+    <title>Rental Motor Denpasar | Sewa Motor di Bali</title>
+
+    <link
+      rel="canonical"
+      href="https://rentalmotordenpasar.com/"
+    />
+  </head>
+
+  <body class="bg-white text-gray-900 antialiased">
+    <Header />
+
+    <main>
+      <!-- Section 1: Hero -->
+      <Hero />
+
+      <!-- Section 2: Why Choose Us -->
+      <WhyChooseUs />
+
+      <!-- Section 3: Featured Motors -->
+      <FeaturedMotors />
+
+	  <!-- Section 4: How to Rent -->
+      <HowToRent />
+
+	  <!-- Section 5: Area Services -->
+      <AreaServices />
+
+	  <!-- Section 6: FaQ -->
+      <FAQ />
+    </main>
+
+    <Footer />
+  </body>
+</html>

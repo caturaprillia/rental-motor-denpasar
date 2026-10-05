@@ -1,0 +1,155 @@
+---
+import { Menu, X, Phone, Bike } from "lucide-astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+---
+
+<header class="sticky top-0 z-50 border-b border-blue-100 bg-white/95 shadow-sm backdrop-blur">
+  <nav
+    class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8"
+    aria-label="Main navigation"
+  >
+    <!-- Logo -->
+<a
+  href="/"
+  class="flex items-center gap-2 text-blue-600"
+  aria-label="Rental Motor Denpasar"
+>
+  <div
+    class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50"
+  >
+    <Bike size={22} strokeWidth={2} />
+  </div>
+
+  <div>
+    <span class="font-bold text-blue-600">
+      Rental Motor
+    </span>
+
+    <span class="block text-xs text-gray-500">
+      Denpasar
+    </span>
+  </div>
+</a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden items-center gap-8 md:flex">
+      <a
+        href="/"
+        class="text-gray-700 transition-colors hover:text-blue-600"
+      >
+        Home
+      </a>
+
+      <a
+        href="/motor"
+        class="text-gray-700 transition-colors hover:text-blue-600"
+      >
+        Motor
+      </a>
+
+      <a
+        href="/#harga"
+        class="text-gray-700 transition-colors hover:text-blue-600"
+      >
+        Harga
+      </a>
+
+      <a
+        href="/#cara-sewa"
+        class="text-gray-700 transition-colors hover:text-blue-600"
+      >
+        Cara Sewa
+      </a>
+
+      <a
+        href="/#kontak"
+        class="text-gray-700 transition-colors hover:text-blue-600"
+      >
+        Kontak
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher />
+
+      <!-- Desktop CTA -->
+      <a
+        href="https://wa.me/6281234567890"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 md:flex"
+      >
+        <Phone size={17} />
+        Booking
+      </a>
+
+      <!-- Mobile Button -->
+      <button
+        id="menu-button"
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm md:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Menu id="menu-open-icon" size={22} />
+        <X id="menu-close-icon" size={22} class="hidden" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="mx-4 hidden rounded-2xl border border-white/10 bg-blue-800/95 p-5 backdrop-blur-xl md:hidden"
+  >
+    <div class="flex flex-col gap-4">
+      <a href="/" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Home
+      </a>
+
+      <a href="/motor" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Motor
+      </a>
+
+      <a href="/#harga" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Harga
+      </a>
+
+      <a href="/#cara-sewa" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Cara Sewa
+      </a>
+
+      <a href="/#kontak" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Kontak
+      </a>
+
+      <a
+        href="https://wa.me/6281234567890"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 flex items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
+      >
+        <Phone size={17} />
+        Booking Sekarang
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.getElementById("menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const menuOpenIcon = document.getElementById("menu-open-icon");
+  const menuCloseIcon = document.getElementById("menu-close-icon");
+
+  menuButton?.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    mobileMenu?.classList.toggle("hidden");
+
+    menuOpenIcon?.classList.toggle("hidden");
+    menuCloseIcon?.classList.toggle("hidden");
+  });
+</script>

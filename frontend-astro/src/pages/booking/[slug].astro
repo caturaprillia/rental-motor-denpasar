@@ -1,0 +1,751 @@
+---
+import "../../styles/global.css";
+
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+import {
+  ArrowLeft,
+  Bike,
+  CalendarDays,
+  MessageCircle,
+} from "lucide-astro";
+
+export async function getStaticPaths() {
+  const API_URL = import.meta.env.PUBLIC_API_URL;
+
+  const response = await fetch(`${API_URL}/motors`);
+
+  if (!response.ok) {
+    throw new Error("Gagal mengambil daftar motor.");
+  }
+
+  const result = await response.json();
+
+  return result.data.map((motor: any) => ({
+    params: {
+      slug: motor.slug,
+    },
+    props: {
+      motor,
+    },
+  }));
+}
+
+const { motor } = Astro.props;
+
+const formatPrice = (price: number) => {
+  return new Intl.NumberFormat("id-ID").format(price);
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content={`Booking ${motor.name} untuk rental motor di Denpasar Bali.`}
+    />
+
+    <title>
+      Booking {motor.name} | Rental Motor Denpasar
+    </title>
+  </head>
+
+  <body
+  class="bg-gray-50 text-gray-900 antialiased"
+  data-motor-name={motor.name}
+  data-motor-price={motor.price_per_day}
+  data-motor-slug={motor.slug}
+  data-motor-id={motor.id}
+  data-api-url={import.meta.env.PUBLIC_API_URL}
+>
+    <Header />
+
+    <main class="bg-gray-50 py-10 sm:py-14">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+
+        <!-- Top Navigation + Page Title -->
+        <div class="mb-8 flex items-start justify-between gap-8">
+
+          <!-- Kiri -->
+          <a
+            href={`/motor/${motor.slug}`}
+            class="inline-flex items-center gap-2 text-sm font-medium text-blue-700 transition hover:text-blue-900"
+          >
+            <ArrowLeft size={18} />
+            Kembali ke detail motor
+          </a>
+
+          <!-- Kanan -->
+          <div class="max-w-xl text-right">
+            <h1
+              class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
+            >
+              Detail Pemesanan
+            </h1>
+
+            <p class="mt-2 text-sm leading-6 text-gray-500 sm:text-base">
+              Lengkapi data pemesanan untuk melanjutkan booking motor.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Booking Content -->
+        <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+
+          <!-- Motor Summary -->
+          <section
+            class="h-fit overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm"
+          >
+
+            {
+              motor.image ? (
+                <img
+                  src={motor.image}
+                  alt={`${motor.name} rental motor Denpasar`}
+                  class="h-48 w-full object-cover"
+                />
+              ) : (
+                <div class="flex h-48 items-center justify-center bg-blue-50">
+                  <Bike size={80} class="text-blue-600" />
+                </div>
+              )
+            }
+
+            <div class="p-6 sm:p-7">
+
+              <span
+                class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700"
+              >
+                {motor.brand}
+              </span>
+
+              <h2 class="mt-3 text-xl font-bold text-gray-900">
+                {motor.name}
+              </h2>
+
+              <p class="mt-1 text-sm text-gray-500">
+                {motor.brand} · {motor.cc}cc · {motor.transmission}
+              </p>
+
+              <p class="mt-4 text-lg font-bold text-orange-500">
+                Rp{formatPrice(motor.price_per_day)}
+
+                <span class="text-sm font-normal text-gray-500">
+                  /hari
+                </span>
+              </p>
+
+              <div class="mt-5 rounded-xl bg-gray-50 p-3">
+                <p class="text-xs text-gray-500">
+                  Kapasitas
+                </p>
+
+                <p class="mt-1 text-sm font-semibold">
+                  {motor.capacity} orang
+                </p>
+              </div>
+
+              <div class="mt-6 border-t border-gray-100 pt-5">
+                <p class="text-sm text-gray-500">
+                  Harga rental
+                </p>
+
+                <p class="mt-1 text-2xl font-bold text-orange-500">
+                  Rp{formatPrice(motor.price_per_day)}
+
+                  <span class="text-sm font-medium text-gray-500">
+                    /hari
+                  </span>
+                </p>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Booking Form -->
+          <section
+            class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
+          >
+
+            <form id="booking-form">
+
+              <!-- Data Customer -->
+              <div>
+                <h2 class="text-lg font-bold text-gray-900">
+                  Data Pemesan
+                </h2>
+
+                <p class="mt-1 text-sm text-gray-500">
+                  Masukkan data yang dapat dihubungi.
+                </p>
+              </div>
+
+              <div class="mt-6 grid gap-5 sm:grid-cols-2">
+
+                <div class="sm:col-span-2">
+                  <label
+                    for="name"
+                    class="text-sm font-medium text-gray-700"
+                  >
+                    Nama Lengkap
+                  </label>
+
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Masukkan nama lengkap"
+                    class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label
+                    for="phone"
+                    class="text-sm font-medium text-gray-700"
+                  >
+                    Nomor WhatsApp
+                  </label>
+
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    placeholder="Contoh: 081234567890"
+                    class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  />
+                </div>
+
+              </div>
+
+              <!-- Tanggal -->
+              <div class="mt-8 border-t border-gray-100 pt-7">
+
+                <h2 class="text-lg font-bold text-gray-900">
+                  Tanggal Rental
+                </h2>
+
+                <div class="mt-5 grid gap-5 sm:grid-cols-2">
+
+                  <div>
+                    <label
+                      for="start-date"
+                      class="text-sm font-medium text-gray-700"
+                    >
+                      Tanggal Mulai
+                    </label>
+
+                    <input
+                      id="start-date"
+                      name="start"
+                      type="date"
+                      required
+                      class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      for="end-date"
+                      class="text-sm font-medium text-gray-700"
+                    >
+                      Tanggal Selesai
+                    </label>
+
+                    <input
+                      id="end-date"
+                      name="end"
+                      type="date"
+                      required
+                      class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- Availability -->
+              <div class="mt-5">
+
+                <button
+                  type="button"
+                  id="check-availability"
+                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+                >
+                  <CalendarDays size={18} />
+                  Cek Ketersediaan
+                </button>
+
+                <div
+                  id="availability-message"
+                  class="mt-4 hidden rounded-xl px-4 py-3 text-sm"
+                ></div>
+
+              </div>
+
+              <!-- Summary -->
+              <div class="mt-8 rounded-2xl bg-blue-50 p-5">
+
+                <h2 class="font-bold text-gray-900">
+                  Ringkasan Pemesanan
+                </h2>
+
+                <div class="mt-4 space-y-3 text-sm">
+
+                  <div class="flex justify-between gap-4">
+                    <span class="text-gray-500">
+                      Motor
+                    </span>
+
+                    <span class="font-medium text-gray-900">
+                      {motor.name}
+                    </span>
+                  </div>
+
+                  <div class="flex justify-between gap-4">
+                    <span class="text-gray-500">
+                      Harga / hari
+                    </span>
+
+                    <span class="font-medium text-gray-900">
+                      Rp{formatPrice(motor.price_per_day)}
+                    </span>
+                  </div>
+
+                  <div class="flex justify-between gap-4">
+                    <span class="text-gray-500">
+                      Durasi
+                    </span>
+
+                    <span
+                      id="duration"
+                      class="font-medium text-gray-900"
+                    >
+                      0 hari
+                    </span>
+                  </div>
+
+                  <div class="border-t border-blue-100 pt-3">
+                    <div class="flex justify-between gap-4">
+
+                      <span class="font-semibold text-gray-900">
+                        Estimasi Total
+                      </span>
+
+                      <span
+                        id="total-price"
+                        class="text-lg font-bold text-orange-500"
+                      >
+                        Rp0
+                      </span>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-4 text-sm font-semibold text-white transition hover:bg-orange-600 hover:shadow-lg"
+              >
+                <MessageCircle size={19} />
+                Konfirmasi via WhatsApp
+              </button>
+
+              <p class="mt-3 text-center text-xs leading-5 text-gray-500">
+                Setelah menekan tombol, kamu akan diarahkan ke WhatsApp
+                untuk konfirmasi ketersediaan motor.
+              </p>
+
+            </form>
+
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<script>
+  const form =
+    document.querySelector("#booking-form");
+
+  const checkAvailabilityButton =
+    document.querySelector("#check-availability");
+
+  const availabilityMessage =
+    document.querySelector("#availability-message");
+
+  const startDate =
+    document.querySelector("#start-date");
+
+  const endDate =
+    document.querySelector("#end-date");
+
+  const durationElement =
+    document.querySelector("#duration");
+
+  const totalPriceElement =
+    document.querySelector("#total-price");
+
+  const nameInput =
+    document.querySelector("#name");
+
+  const phoneInput =
+    document.querySelector("#phone");
+
+  const motorName =
+  document.body.dataset.motorName || "";
+
+const motorPrice =
+  Number(
+    document.body.dataset.motorPrice || 0
+  );
+
+const motorSlug =
+  document.body.dataset.motorSlug || "";
+
+const motorId = document.body.dataset.motorId || "";
+
+const API_URL =
+  document.body.dataset.apiUrl || "";
+
+  function formatPrice(price) {
+    return new Intl.NumberFormat(
+      "id-ID"
+    ).format(price);
+  }
+
+  function calculateDuration() {
+
+    if (
+      !startDate?.value ||
+      !endDate?.value
+    ) {
+
+      if (durationElement) {
+        durationElement.textContent =
+          "Pilih tanggal terlebih dahulu";
+      }
+
+      if (totalPriceElement) {
+        totalPriceElement.textContent =
+          "Rp0";
+      }
+
+      return null;
+    }
+
+    const start =
+      new Date(
+        `${startDate.value}T00:00:00`
+      );
+
+    const end =
+      new Date(
+        `${endDate.value}T00:00:00`
+      );
+
+    const difference =
+      end.getTime() -
+      start.getTime();
+
+    const duration =
+      Math.ceil(
+        difference /
+          (1000 * 60 * 60 * 24)
+      );
+
+    if (duration <= 0) {
+
+      if (durationElement) {
+        durationElement.textContent =
+          "Tanggal selesai harus setelah tanggal mulai";
+      }
+
+      if (totalPriceElement) {
+        totalPriceElement.textContent =
+          "Rp0";
+      }
+
+      return null;
+    }
+
+    const totalPrice =
+      duration * motorPrice;
+
+    if (durationElement) {
+      durationElement.textContent =
+        `${duration} hari`;
+    }
+
+    if (totalPriceElement) {
+      totalPriceElement.textContent =
+        `Rp${formatPrice(totalPrice)}`;
+    }
+
+    return {
+      duration,
+      totalPrice,
+    };
+  }
+
+  async function checkAvailability() {
+
+    if (
+      !startDate?.value ||
+      !endDate?.value
+    ) {
+
+      if (availabilityMessage) {
+
+        availabilityMessage.textContent =
+          "Silakan pilih tanggal mulai dan tanggal selesai.";
+
+        availabilityMessage.className =
+          "mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600";
+      }
+
+      return false;
+    }
+
+    if (
+      endDate.value <
+      startDate.value
+    ) {
+
+      if (availabilityMessage) {
+
+        availabilityMessage.textContent =
+          "Tanggal selesai tidak boleh sebelum tanggal mulai.";
+
+        availabilityMessage.className =
+          "mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600";
+      }
+
+      return false;
+    }
+
+    try {
+
+      if (checkAvailabilityButton) {
+
+        checkAvailabilityButton.textContent =
+          "Memeriksa ketersediaan...";
+
+        checkAvailabilityButton.setAttribute(
+          "disabled",
+          "true"
+        );
+      }
+
+      const response = await fetch(
+      `${API_URL}/motors/${motorSlug}/availability?start_date=${startDate.value}&end_date=${endDate.value}`
+      );
+
+      const result =
+        await response.json();
+
+      if (!response.ok) {
+
+        throw new Error(
+          result.message ||
+          "Gagal mengecek ketersediaan motor."
+        );
+      }
+
+      if (result.available) {
+
+        if (availabilityMessage) {
+
+          availabilityMessage.textContent =
+            "✓ Motor tersedia pada tanggal yang kamu pilih.";
+
+          availabilityMessage.className =
+            "mt-4 rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700";
+        }
+
+        return true;
+      }
+
+      if (availabilityMessage) {
+
+        availabilityMessage.textContent =
+          result.message ||
+          "Motor tidak tersedia pada tanggal tersebut.";
+
+        availabilityMessage.className =
+          "mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600";
+      }
+
+      return false;
+
+    } catch (error) {
+
+      console.error(
+        "Availability error:",
+        error
+      );
+
+      if (availabilityMessage) {
+
+        availabilityMessage.textContent =
+          "Terjadi kesalahan saat mengecek ketersediaan.";
+          
+        availabilityMessage.className =
+          "mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600";
+      }
+
+      return false;
+
+    } finally {
+
+      if (checkAvailabilityButton) {
+
+        checkAvailabilityButton.innerHTML =
+          "Cek Ketersediaan";
+
+        checkAvailabilityButton.removeAttribute(
+          "disabled"
+        );
+      }
+    }
+  }
+
+  startDate?.addEventListener(
+    "change",
+    () => {
+
+      if (endDate) {
+        endDate.min =
+          startDate.value;
+      }
+
+      calculateDuration();
+    }
+  );
+
+  endDate?.addEventListener(
+    "change",
+    calculateDuration
+  );
+
+  checkAvailabilityButton?.addEventListener(
+    "click",
+    checkAvailability
+  );
+
+  form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const result = calculateDuration();
+
+  if (!result) return;
+
+  const name = nameInput?.value.trim() || "";
+  const phone = phoneInput?.value.trim() || "";
+  const start = startDate?.value || "";
+  const end = endDate?.value || "";
+
+  if (!name || !phone || !start || !end) {
+    alert("Mohon lengkapi semua data booking.");
+    return;
+  }
+
+  try {
+    const submitButton = form.querySelector(
+      'button[type="submit"]'
+    );
+
+    if (submitButton) {
+      submitButton.textContent = "Memproses booking...";
+      submitButton.setAttribute("disabled", "true");
+    }
+
+    const response = await fetch(`${API_URL}/bookings`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        motor_id: Number(motorId),
+        name: name,
+        phone: phone,
+        start_date: start,
+        end_date: end,
+      }),
+    });
+
+    const resultData = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        resultData.message || "Gagal membuat booking."
+      );
+    }
+
+    const booking = resultData.data;
+
+    const message = [
+      "Halo, saya ingin melakukan booking rental motor.",
+      "",
+      `Kode Booking: ${booking.booking_code}`,
+      `Motor: ${motorName}`,
+      `Nama: ${name}`,
+      `No. WhatsApp: ${phone}`,
+      `Tanggal mulai: ${start}`,
+      `Tanggal selesai: ${end}`,
+      `Durasi: ${result.duration} hari`,
+      `Harga per hari: Rp${formatPrice(motorPrice)}`,
+      `Estimasi total: Rp${formatPrice(result.totalPrice)}`,
+      "",
+      "Booking sudah tercatat di sistem.",
+      "Mohon konfirmasi booking saya. Terima kasih.",
+    ].join("\n");
+
+    const whatsappNumber = "6285732345897";
+
+    const whatsappUrl =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank");
+
+  } catch (error) {
+    console.error("Booking error:", error);
+
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Terjadi kesalahan saat membuat booking."
+    );
+
+  } finally {
+    const submitButton = form.querySelector(
+      'button[type="submit"]'
+    );
+
+    if (submitButton) {
+      submitButton.textContent = "Konfirmasi via WhatsApp";
+      submitButton.removeAttribute("disabled");
+    }
+  }
+});
+</script>

@@ -1,0 +1,145 @@
+---
+import {
+  ShieldCheck,
+  Tag,
+  Clock3,
+  Headphones,
+  Bike,
+} from "lucide-astro";
+
+const benefits = [
+  {
+    title: "Motor Terawat",
+    description:
+      "Setiap motor diperiksa dan dirawat secara berkala untuk menjaga kenyamanan perjalanan.",
+    icon: ShieldCheck,
+    position: "left-top",
+  },
+  {
+    title: "Harga Transparan",
+    description:
+      "Harga rental jelas tanpa biaya tersembunyi sehingga kamu dapat merencanakan perjalanan dengan nyaman.",
+    icon: Tag,
+    position: "right-top",
+  },
+  {
+    title: "Proses Cepat",
+    description:
+      "Booking motor dengan proses yang mudah dan cepat tanpa prosedur yang rumit.",
+    icon: Clock3,
+    position: "left-bottom",
+  },
+  {
+    title: "Customer Support",
+    description:
+      "Tim kami siap membantu kebutuhan rental dan pertanyaanmu selama masa penyewaan.",
+    icon: Headphones,
+    position: "right-bottom",
+  },
+];
+---
+
+<section
+  class="bg-white px-5 py-14 sm:py-16 lg:px-8"
+  aria-labelledby="why-choose-title"
+>
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Section Heading -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        id="why-choose-title"
+        class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl"
+      >
+        Alasan Memilih Rental Motor Kami
+      </h2>
+    </div>
+
+   <!-- Benefits -->
+<div
+  class="relative mx-auto mt-10 max-w-5xl lg:min-h-[430px]"
+>
+  <!-- Center Visual -->
+  <div
+    class="relative mx-auto flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52 lg:absolute lg:left-1/2 lg:top-1/2 lg:h-56 lg:w-56 lg:-translate-x-1/2 lg:-translate-y-1/2"
+  >
+    <!-- Outer Circle -->
+    <div
+      class="absolute inset-0 rounded-full border-2 border-dashed border-blue-200"
+    ></div>
+
+    <!-- Inner Circle -->
+    <div
+      class="absolute inset-5 rounded-full bg-blue-50"
+    ></div>
+
+    <!-- Decorative circles -->
+    <div
+      class="absolute -right-2 top-8 h-4 w-4 rounded-full bg-orange-400"
+    ></div>
+
+    <div
+      class="absolute -bottom-1 left-8 h-3 w-3 rounded-full bg-blue-500"
+    ></div>
+
+    <!-- Motor Icon -->
+    <div
+      class="relative z-10 flex h-28 w-28 items-center justify-center rounded-full bg-white shadow-lg shadow-blue-100 sm:h-32 sm:w-32"
+    >
+      <Bike
+        size={72}
+        strokeWidth={1.4}
+        class="text-blue-600"
+      />
+    </div>
+  </div>
+
+  <!-- Benefit Cards -->
+  <div class="grid gap-6 sm:grid-cols-2 lg:block">
+    {
+      benefits.map((benefit) => {
+        const Icon = benefit.icon;
+
+        return (
+          <article
+            class:list={[
+              "group relative rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg lg:absolute lg:w-[330px]",
+              benefit.position === "left-top" &&
+                "lg:left-0 lg:top-0",
+              benefit.position === "right-top" &&
+                "lg:right-0 lg:top-0",
+              benefit.position === "left-bottom" &&
+                "lg:bottom-0 lg:left-0",
+              benefit.position === "right-bottom" &&
+                "lg:bottom-0 lg:right-0",
+            ]}
+          >
+            <div class="flex items-start gap-4">
+
+              <!-- Icon -->
+              <div
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-500 transition group-hover:bg-orange-500 group-hover:text-white"
+              >
+                <Icon size={24} strokeWidth={2} />
+              </div>
+
+              <!-- Text -->
+              <div>
+                <h3 class="text-base font-bold text-gray-900">
+                  {benefit.title}
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-gray-600">
+                  {benefit.description}
+                </p>
+              </div>
+
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</div>
+  </div>
+</section>

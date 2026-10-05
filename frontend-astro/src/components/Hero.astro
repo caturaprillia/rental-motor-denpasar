@@ -1,0 +1,163 @@
+---
+import { ArrowRight, MapPin, ChevronDown } from "lucide-astro";
+
+const slides = [
+  {
+    image: "/images/hero-rental1.jpg",
+    alt: "Rental motor di Denpasar Bali",
+  },
+  {
+    image: "/images/hero-rental2.jpg",
+    alt: "Sewa motor untuk perjalanan di Denpasar",
+  },
+  {
+    image: "/images/hero-rental3.jpg",
+    alt: "Motor rental untuk menjelajahi Bali",
+  },
+];
+---
+
+<section
+  id="hero"
+  class="relative flex min-h-screen items-center overflow-hidden"
+  aria-labelledby="hero-title"
+>
+  <!-- Background Images -->
+  <div class="absolute inset-0">
+    {
+      slides.map((slide, index) => (
+        <div
+          class:list={[
+            "hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000",
+            index === 0 ? "opacity-100" : "opacity-0",
+          ]}
+          style={`background-image: url('${slide.image}')`}
+          data-slide={index}
+          aria-hidden={index !== 0}
+        />
+      ))
+    }
+
+    <!-- Dark Overlay -->
+    <div class="absolute inset-0 bg-black/50"></div>
+
+    <!-- Gradient Overlay -->
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/70"
+    ></div>
+  </div>
+
+  <!-- Hero Content -->
+ <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:py-20 lg:px-8">
+    <div class="max-w-3xl">
+      <!-- Location -->
+      <div
+        class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white backdrop-blur-md"
+      >
+        <MapPin size={16} />
+        Denpasar, Bali
+      </div>
+
+      <!-- Heading -->
+      <h1
+        id="hero-title"
+        class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl"
+      >
+        Rental Motor Denpasar untuk Perjalananmu di Bali
+      </h1>
+
+      <!-- Description -->
+      <p
+        class="mt-6 max-w-2xl text-base leading-7 text-white/80 sm:text-lg"
+      >
+        Temukan motor yang nyaman dan sesuai kebutuhan perjalananmu.
+        Booking mudah, proses cepat, dan siap menemani perjalananmu di Denpasar.
+      </p>
+
+      <!-- CTA -->
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="/motor"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-600"
+        >
+          Lihat Motor
+          <ArrowRight size={18} />
+        </a>
+
+        <a
+          href="https://wa.me/6281234567890"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-orange-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-600"
+        >
+          Booking via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Indicators -->
+  <div
+    class="absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
+    aria-label="Hero slides"
+  >
+    {
+      slides.map((_, index) => (
+        <button
+          type="button"
+          class:list={[
+            "hero-indicator h-1.5 rounded-full transition-all duration-500",
+            index === 0 ? "w-8 bg-white" : "w-2 bg-white/40",
+          ]}
+          data-indicator={index}
+          aria-label={`Go to slide ${index + 1}`}
+        />
+      ))
+    }
+  </div>
+
+  <!-- Scroll Indicator -->
+  <a
+    href="#motor"
+    class="absolute bottom-8 right-8 z-20 hidden flex-col items-center gap-2 text-white/70 transition hover:text-white lg:flex"
+    aria-label="Scroll to content"
+  >
+  </a>
+</section>
+
+<script>
+  const slides = document.querySelectorAll(".hero-slide");
+  const indicators = document.querySelectorAll(".hero-indicator");
+
+  let currentSlide = 0;
+
+  function showSlide(index: number) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("opacity-100", i === index);
+      slide.classList.toggle("opacity-0", i !== index);
+      slide.setAttribute("aria-hidden", String(i !== index));
+    });
+
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle("w-8", i === index);
+      indicator.classList.toggle("w-2", i !== index);
+      indicator.classList.toggle("bg-white", i === index);
+      indicator.classList.toggle("bg-white/40", i !== index);
+    });
+
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }
+
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener("click", () => {
+      showSlide(index);
+    });
+  });
+
+  setInterval(nextSlide, 5000);
+</script>
