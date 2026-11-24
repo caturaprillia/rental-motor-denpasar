@@ -1,184 +1,84 @@
 ---
-import {
-  HelpCircle,
-  MessageCircle,
-  ChevronDown,
-} from "lucide-astro";
+const API_URL = import.meta.env.PUBLIC_API_URL;
 
-const faqs = [
-  {
-    question: "Bagaimana cara melakukan booking?",
-    answer:
-      "Pilih motor yang kamu inginkan, tentukan tanggal rental, kemudian lanjutkan proses booking. Tim kami akan membantu mengonfirmasi ketersediaan motor dan detail pemesanan.",
-  },
-  {
-    question: "Apakah saya bisa memilih motor tertentu?",
-    answer:
-      "Kamu dapat memilih motor berdasarkan unit yang tersedia pada tanggal rental yang dipilih. Ketersediaan setiap motor dapat berubah, sehingga sebaiknya lakukan booking terlebih dahulu.",
-  },
-  {
-    question: "Bagaimana cara pembayaran rental?",
-    answer:
-      "Metode dan detail pembayaran akan ditampilkan pada proses pemesanan. Setelah melakukan booking, ikuti instruksi pembayaran yang diberikan untuk menyelesaikan reservasi.",
-  },
-  {
-    question: "Apakah saya bisa membatalkan booking?",
-    answer:
-      "Ketentuan pembatalan dapat berbeda berdasarkan status dan waktu pemesanan. Detail mengenai pembatalan akan diinformasikan pada proses booking.",
-  },
-  {
-    question: "Apakah motor bisa diantar ke lokasi saya?",
-    answer:
-      "Layanan pengantaran tersedia untuk area tertentu. Ketersediaan dan biaya pengantaran dapat bergantung pada lokasi tujuan. Hubungi kami untuk mengecek area pengantaran.",
-  },
-  {
-    question: "Apakah saya bisa memperpanjang masa rental?",
-    answer:
-      "Perpanjangan rental dapat dilakukan selama motor masih tersedia. Sebaiknya hubungi tim kami sebelum masa rental berakhir agar ketersediaannya dapat dikonfirmasi.",
-  },
-  {
-    question: "Bagaimana jika saya ingin mengganti tanggal booking?",
-    answer:
-      "Perubahan tanggal dapat diajukan dengan menghubungi tim kami. Perubahan akan disesuaikan dengan ketersediaan motor pada tanggal yang baru.",
-  },
-  {
-    question: "Bagaimana jika motor mengalami kendala saat digunakan?",
-    answer:
-      "Segera hubungi tim kami melalui kontak yang tersedia apabila mengalami kendala selama masa rental. Kami akan membantu memberikan arahan sesuai kondisi yang terjadi.",
-  },
-];
+let faqs = [];
+
+try {
+    const response = await fetch(`${API_URL}/faqs`);
+
+    if (response.ok) {
+        const result = await response.json();
+        faqs = result.data ?? [];
+    }
+} catch (error) {
+    console.error("Gagal mengambil data FAQ:", error);
+}
 ---
 
-<section
-  id="faq"
-  class="relative overflow-hidden bg-white py-14 sm:py-16"
->
-  <!-- Decorative background -->
-  <div
-    class="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-50 blur-3xl"
-    aria-hidden="true"
-  ></div>
+<section class="bg-white py-20">
+    <div class="mx-auto max-w-4xl px-6 lg:px-8">
 
-  <div
-    class="pointer-events-none absolute -right-32 bottom-20 h-72 w-72 rounded-full bg-orange-50 blur-3xl"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-
-    <!-- Heading -->
-    <div class="mx-auto max-w-2xl text-center">
-
-      <div
-        class="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700"
-      >
-        <HelpCircle size={16} />
-        FAQ
-      </div>
-
-      <h2
-        class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
-      >
-        Pertanyaan yang Sering
-        <span class="text-blue-600"> Ditanyakan</span>
-      </h2>
-
-      <p class="mt-4 text-base leading-7 text-gray-600 sm:text-lg">
-        Temukan jawaban atas pertanyaan umum sebelum melakukan
-        booking rental motor.
-      </p>
-
-    </div>
-
-    <!-- FAQ List -->
-    <div class="mt-12 space-y-3">
-
-      {
-        faqs.map((faq, index) => (
-          <details
-            class="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 open:border-blue-200 open:shadow-md"
-            open={index === 0}
-          >
-
-            <summary
-              class="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 font-semibold text-gray-900 sm:px-6"
-            >
-              <span>{faq.question}</span>
-
-              <span
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-300 group-open:bg-orange-500 group-open:text-white"
-              >
-                <ChevronDown
-                  size={18}
-                  class="transition-transform duration-300 group-open:rotate-180"
-                />
-              </span>
-            </summary>
-
-            <div class="px-5 pb-5 sm:px-6">
-              <div class="border-t border-gray-100 pt-4">
-                <p class="text-sm leading-7 text-gray-600">
-                  {faq.answer}
-                </p>
-              </div>
-            </div>
-
-          </details>
-        ))
-      }
-
-    </div>
-
-    <!-- Bottom CTA -->
-    <div
-      class="mt-10 overflow-hidden rounded-3xl bg-blue-900 p-6 sm:p-8"
-    >
-      <div
-        class="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between"
-      >
-
-        <div class="flex items-start gap-4">
-
-          <div
-            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white"
-          >
-            <MessageCircle size={21} />
-          </div>
-
-          <div>
-            <h3 class="font-semibold text-white">
-              Masih punya pertanyaan?
-            </h3>
-
-            <p class="mt-1 text-sm leading-6 text-gray-400">
-              Hubungi kami dan kami akan membantu menjawab pertanyaanmu.
+        <!-- Heading -->
+        <div class="text-center">
+            <p class="text-sm font-semibold uppercase tracking-wider text-orange-500">
+                FAQ
             </p>
-          </div>
+
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                Pertanyaan yang Sering Ditanyakan
+            </h2>
+
+            <p class="mt-4 text-gray-600">
+                Temukan jawaban untuk pertanyaan seputar rental motor di Denpasar.
+            </p>
+        </div>
+
+        <!-- FAQ -->
+        <div class="mt-12 space-y-4">
+
+            {faqs.length > 0 ? (
+
+                faqs.map((faq) => (
+                    <details
+                        class="group rounded-2xl border border-gray-200 bg-gray-50"
+                    >
+                        <summary
+                            class="flex cursor-pointer list-none items-center
+                                   justify-between gap-4 px-6 py-5
+                                   font-semibold text-gray-900"
+                        >
+                            <span>
+                                {faq.question}
+                            </span>
+
+                            <span
+                                class="text-2xl font-light text-gray-500
+                                       transition-transform duration-200
+                                       group-open:rotate-45"
+                            >
+                                +
+                            </span>
+                        </summary>
+
+                        <div class="border-t border-gray-200 px-6 py-5">
+                            <p class="leading-7 text-gray-600">
+                                {faq.answer}
+                            </p>
+                        </div>
+                    </details>
+                ))
+
+            ) : (
+
+                <div class="rounded-2xl border border-gray-200 p-8 text-center">
+                    <p class="text-gray-500">
+                        Belum ada FAQ yang tersedia.
+                    </p>
+                </div>
+
+            )}
 
         </div>
 
-        <a
-          href="https://wa.me/6281234567890"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-orange-600 hover:shadow-lg"
-        >
-          Chat via WhatsApp
-          <span aria-hidden="true">→</span>
-        </a>
-
-      </div>
     </div>
-
-  </div>
-
-  <style>
-    details > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details > summary {
-      list-style: none;
-    }
-  </style>
 </section>

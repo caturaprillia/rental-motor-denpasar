@@ -1,5 +1,5 @@
 ---
-import { Menu, X, Phone, Bike } from "lucide-astro";
+import { Menu, X, Phone } from "lucide-astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 ---
 
@@ -11,17 +11,19 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
     <!-- Logo -->
 <a
   href="/"
-  class="flex items-center gap-2 text-blue-600"
+  class="flex items-center gap-2 text-orange-600"
   aria-label="Rental Motor Denpasar"
 >
-  <div
-    class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50"
-  >
-    <Bike size={22} strokeWidth={2} />
-  </div>
+  <img
+    src="/logo/logo.png"
+    width="40"
+    height="40"
+    alt="Rental Motor Denpasar"
+    class="h-10 w-10 object-contain"
+  />
 
   <div>
-    <span class="font-bold text-blue-600">
+    <span class="font-bold text-orange-600">
       Rental Motor
     </span>
 

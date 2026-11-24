@@ -1,0 +1,105 @@
+---
+const API_URL = import.meta.env.PUBLIC_API_URL;
+
+let reviews = [];
+
+try {
+    const response = await fetch(`${API_URL}/reviews`);
+
+    if (response.ok) {
+        const result = await response.json();
+        reviews = result.data ?? [];
+    }
+} catch (error) {
+    console.error("Gagal mengambil data review:", error);
+}
+---
+
+<section class="bg-gray-50 py-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
+        <!-- Heading -->
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="text-sm font-semibold uppercase tracking-wider text-orange-500">
+                Review Pelanggan
+            </p>
+
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                Apa Kata Pelanggan Kami?
+            </h2>
+
+            <p class="mt-4 text-gray-600">
+                Pengalaman pelanggan setelah menggunakan layanan rental motor kami.
+            </p>
+        </div>
+
+        <!-- Reviews -->
+        {reviews.length > 0 ? (
+            <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                {reviews.map((review) => (
+                    <article
+                        class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+                    >
+
+                        <!-- Profile -->
+                        <div class="flex items-center gap-4">
+
+                            {review.profile_image ? (
+                                <img
+                                    src={review.profile_image}
+                                    alt={`Foto profil ${review.name}`}
+                                    class="h-12 w-12 rounded-full object-cover"
+                                    loading="lazy"
+                                />
+                            ) : (
+                                <div
+                                    class="flex h-12 w-12 items-center justify-center
+                                           rounded-full bg-blue-100 font-semibold
+                                           text-blue-600"
+                                >
+                                    {review.name.charAt(0).toUpperCase()}
+                                </div>
+                            )}
+
+                            <div>
+                                <h3 class="font-semibold text-gray-900">
+                                    {review.name}
+                                </h3>
+
+                                <div class="mt-1 flex text-sm">
+                                    {Array.from({ length: 5 }, (_, index) => (
+                                        <span
+                                            class={
+                                                index < review.rating
+                                                    ? "text-yellow-400"
+                                                    : "text-gray-300"
+                                            }
+                                        >
+                                            ★
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Comment -->
+                        <p class="mt-5 leading-7 text-gray-600">
+                            “{review.comment}”
+                        </p>
+
+                    </article>
+                ))}
+
+            </div>
+        ) : (
+            <div class="mt-12 rounded-2xl border border-gray-200 bg-white p-10 text-center">
+                <p class="text-gray-500">
+                    Belum ada review pelanggan.
+                </p>
+            </div>
+        )}
+
+    </div>
+</section>

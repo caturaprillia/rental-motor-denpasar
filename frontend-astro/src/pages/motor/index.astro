@@ -1,5 +1,5 @@
 ---
-import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
 
 import {
   Bike,
@@ -14,6 +14,7 @@ import {
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import MotorCard from "../../components/MotorCard.astro";
+import { getMotorImageUrl } from "../../utils/motor-image";
 
 const API_URL = import.meta.env.PUBLIC_API_URL;
 
@@ -31,25 +32,14 @@ const formatPrice = (price: number) => {
   return new Intl.NumberFormat("id-ID").format(price);
 };
 ---
+<Layout
+  title="Daftar Motor | Rental Motor Denpasar"
+  description="Lihat pilihan motor rental di Denpasar. Tersedia berbagai motor matic dengan harga rental terjangkau untuk kebutuhan perjalanan di Bali."
+  canonical="https://rentalmotordenpasar.com/motor"
+>
+  <Header />
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Daftar Motor | Rental Motor Denpasar</title>
-
-    <meta
-      name="description"
-      content="Lihat pilihan motor rental di Denpasar. Tersedia berbagai motor matic dengan harga rental terjangkau untuk kebutuhan perjalanan di Bali."
-    />
-  </head>
-
-  <body class="bg-gray-50 text-gray-900 antialiased">
-    <Header />
-
-    <main>
+  <main>
       <!-- Page Header -->
       <section class="bg-blue-700">
         <div class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
@@ -172,7 +162,7 @@ const formatPrice = (price: number) => {
                   <div class="relative overflow-hidden bg-gray-100">
 
                     <img
-                      src={motor.image}
+                      src={getMotorImageUrl(motor.image)}
                       alt={`${motor.name} rental motor Denpasar`}
                       class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
                       loading="lazy"
@@ -335,67 +325,52 @@ const formatPrice = (price: number) => {
 
     <Footer />
 
-    <!-- Filter Script -->
-    <script>
-      const searchInput = document.querySelector("#motor-search");
-      const brandFilter = document.querySelector("#brand-filter");
-      const transmissionFilter = document.querySelector(
-        "#transmission-filter",
+  <script>
+    const searchInput = document.querySelector("#motor-search");
+    const brandFilter = document.querySelector("#brand-filter");
+    const transmissionFilter = document.querySelector("#transmission-filter");
+    const cards = document.querySelectorAll(".motor-card");
+    const emptyState = document.querySelector("#empty-state");
+
+    function filterMotors() {
+      const search = searchInput?.value.toLowerCase().trim() ?? "";
+      const brand = brandFilter?.value ?? "all";
+      const transmission = transmissionFilter?.value ?? "all";
+
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name ?? "";
+        const cardBrand = card.dataset.brand ?? "";
+        const cardTransmission = card.dataset.transmission ?? "";
+
+        const matchesSearch = name.includes(search);
+        const matchesBrand =
+          brand === "all" || cardBrand === brand;
+        const matchesTransmission =
+          transmission === "all" ||
+          cardTransmission === transmission;
+
+        const visible =
+          matchesSearch &&
+          matchesBrand &&
+          matchesTransmission;
+
+        card.classList.toggle("hidden", !visible);
+
+        if (visible) {
+          visibleCount++;
+        }
+      });
+
+      emptyState?.classList.toggle(
+        "hidden",
+        visibleCount !== 0
       );
+    }
 
-      const cards = document.querySelectorAll(".motor-card");
-      const emptyState = document.querySelector("#empty-state");
-
-      function filterMotors() {
-        const search =
-          searchInput?.value.toLowerCase().trim() ?? "";
-
-        const brand = brandFilter?.value ?? "all";
-
-        const transmission =
-          transmissionFilter?.value ?? "all";
-
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-          const name = card.dataset.name ?? "";
-          const cardBrand = card.dataset.brand ?? "";
-          const cardTransmission =
-            card.dataset.transmission ?? "";
-
-          const matchesSearch = name.includes(search);
-
-          const matchesBrand =
-            brand === "all" || cardBrand === brand;
-
-          const matchesTransmission =
-            transmission === "all" ||
-            cardTransmission === transmission;
-
-          const visible =
-            matchesSearch &&
-            matchesBrand &&
-            matchesTransmission;
-
-          card.classList.toggle("hidden", !visible);
-
-          if (visible) {
-            visibleCount++;
-          }
-        });
-
-        emptyState?.classList.toggle(
-          "hidden",
-          visibleCount !== 0,
-        );
-      }
-
-      searchInput?.addEventListener("input", filterMotors);
-      brandFilter?.addEventListener("change", filterMotors);
-      transmissionFilter?.addEventListener(
-        "change",
-        filterMotors,
-      );
-    </script>
-  </body>
-</html>
+    searchInput?.addEventListener("input", filterMotors);
+    brandFilter?.addEventListener("change", filterMotors);
+    transmissionFilter?.addEventListener("change", filterMotors);
+  </script>
+</Layout>

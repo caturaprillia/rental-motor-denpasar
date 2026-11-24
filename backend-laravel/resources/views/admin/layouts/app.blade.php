@@ -29,29 +29,16 @@
                         href="{{ route('admin.dashboard') }}"
                         class="flex items-center gap-3"
                     >
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="22"
-                                height="22"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="text-white"
-                            >
-                                <circle cx="5.5" cy="17.5" r="3.5"/>
-                                <circle cx="18.5" cy="17.5" r="3.5"/>
-                                <path d="M15 6h-3l-4 7h7l-2-4h3"/>
-                                <path d="M5.5 17.5 9 10"/>
-                                <path d="M18.5 17.5 15 13"/>
-                            </svg>
-                        </div>
+                        <img
+                            src="{{ asset('storage/logo/logo.png') }}"
+                            width="40"
+                            height="40"
+                            alt="Rental Motor Denpasar"
+                            class="h-10 w-10 object-contain"
+                        >
 
                         <div>
-                            <h1 class="text-base font-bold text-blue-700">
+                            <h1 class="text-base font-bold text-orange-700">
                                 Rental Motor
                             </h1>
                             <p class="text-xs text-gray-500">
@@ -153,6 +140,98 @@
     </svg>
 
     Data Motor
+</a>
+
+{{-- Reviews --}}
+<a
+    href="{{ route('admin.reviews.index') }}"
+    class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+    {{ request()->routeIs('admin.reviews.*')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-600 hover:bg-blue-50 hover:text-blue-600' }}"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8
+                 8.5 8.5 0 0 1-7.6 4.7
+                 8.38 8.38 0 0 1-3.8-.9
+                 L3 21l1.9-5.7
+                 A8.38 8.38 0 0 1 4 11.5
+                 a8.5 8.5 0 0 1 4.7-7.6
+                 8.38 8.38 0 0 1 3.8-.9
+                 h.5a8.48 8.48 0 0 1 8 8v.5z"
+        />
+    </svg>
+
+    Review
+</a>
+
+{{-- FAQs --}}
+<a
+    href="{{ route('admin.faqs.index') }}"
+    class="flex items-center gap-3 px-4 py-3 rounded-lg transition
+    {{ request()->routeIs('admin.faqs.*')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-600 hover:bg-blue-50 hover:text-blue-600' }}"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 1 1 5.83 1c0 2-3 2-3 4"/>
+        <path d="M12 17h.01"/>
+    </svg>
+
+    FAQ
+</a>
+
+<a
+    href="{{ route('admin.seo.edit', 'home') }}"
+    class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition
+        {{ request()->is('admin/seo/*')
+            ? 'bg-blue-50 text-blue-700'
+            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M3 12h3" />
+        <path d="M18 12h3" />
+        <path d="M12 3v3" />
+        <path d="M12 18v3" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="m4.93 4.93 2.12 2.12" />
+        <path d="m16.95 16.95 2.12 2.12" />
+        <path d="m4.93 19.07 2.12-2.12" />
+        <path d="m16.95 7.05 2.12-2.12" />
+    </svg>
+
+    <span>SEO Settings</span>
 </a>
 
                 </nav>

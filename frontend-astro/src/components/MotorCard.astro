@@ -6,6 +6,7 @@ import {
   Settings2,
   ArrowRight,
 } from "lucide-astro";
+import { getMotorImageUrl } from "../utils/motor-image";
 
 interface Props {
   brand: string;
@@ -29,15 +30,7 @@ const {
   slug,
 } = Astro.props;
 
-const API_URL = import.meta.env.PUBLIC_API_URL || "http://127.0.0.1:8000/api";
-
-const BACKEND_URL = API_URL.replace("/api", "");
-
-const imageUrl = image
-  ? image.startsWith("http")
-    ? image
-    : `${BACKEND_URL}/storage/${image}`
-  : null;
+const imageUrl = getMotorImageUrl(image);
 ---
 
 <article

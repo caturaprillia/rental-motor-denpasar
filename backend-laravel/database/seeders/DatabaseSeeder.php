@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             MotorSeeder::class,
             CustomerSeeder::class,
             BookingSeeder::class,
+            SeoSettingSeeder::class,
         ]);
     }
 }

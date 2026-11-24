@@ -3,6 +3,7 @@ import "../../styles/global.css";
 
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { getMotorImageUrl } from "../../utils/motor-image";
 
 import {
   ArrowLeft,
@@ -68,318 +69,447 @@ const formatPrice = (price: number) => {
 >
     <Header />
 
-    <main class="bg-gray-50 py-10 sm:py-14">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <main class="bg-gray-50 py-8 sm:py-10">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
 
-        <!-- Top Navigation + Page Title -->
-        <div class="mb-8 flex items-start justify-between gap-8">
+    <!-- Back Navigation -->
+    <div class="mb-8">
+      <a
+        href={`/motor/${motor.slug}`}
+        class="inline-flex items-center gap-2 text-sm font-medium text-blue-700 transition hover:text-blue-900"
+      >
+        <ArrowLeft size={18} />
+        Kembali ke detail motor
+      </a>
+    </div>
 
-          <!-- Kiri -->
-          <a
-            href={`/motor/${motor.slug}`}
-            class="inline-flex items-center gap-2 text-sm font-medium text-blue-700 transition hover:text-blue-900"
-          >
-            <ArrowLeft size={18} />
-            Kembali ke detail motor
-          </a>
+    <!-- Booking Content -->
+    <div class="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
 
-          <!-- Kanan -->
-          <div class="max-w-xl text-right">
-            <h1
-              class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
-            >
-              Detail Pemesanan
-            </h1>
+      <!-- ================================= -->
+      <!-- MOTOR SUMMARY -->
+      <!-- ================================= -->
+      <div class="lg:sticky lg:top-24 lg:self-start">
 
-            <p class="mt-2 text-sm leading-6 text-gray-500 sm:text-base">
-              Lengkapi data pemesanan untuk melanjutkan booking motor.
-            </p>
-          </div>
+        <section
+          class="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm"
+        >
 
-        </div>
-
-        <!-- Booking Content -->
-        <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-
-          <!-- Motor Summary -->
-          <section
-            class="h-fit overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm"
-          >
-
+          <!-- Motor Image -->
+          <div class="flex h-72 w-full items-center justify-center bg-gray-50 sm:h-80">
             {
               motor.image ? (
                 <img
-                  src={motor.image}
+                  src={getMotorImageUrl(motor.image)}
                   alt={`${motor.name} rental motor Denpasar`}
-                  class="h-48 w-full object-cover"
+                  class="h-full w-full object-contain p-4"
                 />
               ) : (
-                <div class="flex h-48 items-center justify-center bg-blue-50">
-                  <Bike size={80} class="text-blue-600" />
-                </div>
+                <Bike
+                  size={100}
+                  class="text-blue-600"
+                />
               )
             }
+          </div>
 
-            <div class="p-6 sm:p-7">
+          <!-- Motor Information -->
+          <div class="p-6 sm:p-7">
 
+            <!-- Selected Label -->
+            <div class="flex items-center gap-2 text-sm font-medium text-green-600">
               <span
-                class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700"
+                class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100"
               >
-                {motor.brand}
+                ✓
               </span>
 
-              <h2 class="mt-3 text-xl font-bold text-gray-900">
+              Motor yang dipilih
+            </div>
+
+            <!-- Motor Name -->
+            <div class="mt-5">
+              <p
+                class="text-xs font-semibold uppercase tracking-wider text-blue-600"
+              >
+                {motor.brand}
+              </p>
+
+              <h2
+                class="mt-1 text-2xl font-bold tracking-tight text-gray-900"
+              >
                 {motor.name}
               </h2>
 
-              <p class="mt-1 text-sm text-gray-500">
-                {motor.brand} · {motor.cc}cc · {motor.transmission}
+              <p class="mt-2 text-sm text-gray-500">
+                {motor.cc}cc
               </p>
+            </div>
 
-              <p class="mt-4 text-lg font-bold text-orange-500">
-                Rp{formatPrice(motor.price_per_day)}
+            <!-- Brand & Price -->
+            <div
+              class="mt-6 grid grid-cols-2 gap-6 border-t border-gray-100 pt-5"
+            >
 
-                <span class="text-sm font-normal text-gray-500">
-                  /hari
-                </span>
-              </p>
-
-              <div class="mt-5 rounded-xl bg-gray-50 p-3">
-                <p class="text-xs text-gray-500">
-                  Kapasitas
+              <!-- Brand -->
+              <div>
+                <p
+                  class="text-xs font-medium uppercase tracking-wide text-gray-500"
+                >
+                  Merk
                 </p>
 
-                <p class="mt-1 text-sm font-semibold">
-                  {motor.capacity} orang
+                <p class="mt-1 text-sm font-bold text-gray-900">
+                  {motor.brand}
                 </p>
               </div>
 
-              <div class="mt-6 border-t border-gray-100 pt-5">
-                <p class="text-sm text-gray-500">
-                  Harga rental
+              <!-- Price -->
+              <div>
+                <p
+                  class="text-xs font-medium uppercase tracking-wide text-gray-500"
+                >
+                  Harga Rental
                 </p>
 
-                <p class="mt-1 text-2xl font-bold text-orange-500">
+                <p class="mt-1 text-lg font-bold text-orange-500">
                   Rp{formatPrice(motor.price_per_day)}
-
-                  <span class="text-sm font-medium text-gray-500">
+                  <span class="text-xs font-medium text-gray-500">
                     /hari
                   </span>
                 </p>
               </div>
 
             </div>
-          </section>
 
-          <!-- Booking Form -->
-          <section
-            class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
-          >
+            <!-- Capacity & Transmission -->
+            <div class="mt-4 grid grid-cols-2 gap-3">
 
-            <form id="booking-form">
+              <div class="rounded-xl bg-gray-50 p-4">
+                <p class="text-xs text-gray-500">
+                  Kapasitas
+                </p>
 
-              <!-- Data Customer -->
-              <div>
-                <h2 class="text-lg font-bold text-gray-900">
-                  Data Pemesan
-                </h2>
-
-                <p class="mt-1 text-sm text-gray-500">
-                  Masukkan data yang dapat dihubungi.
+                <p class="mt-1 text-sm font-semibold text-gray-900">
+                  {motor.capacity} orang
                 </p>
               </div>
 
-              <div class="mt-6 grid gap-5 sm:grid-cols-2">
+              <div class="rounded-xl bg-gray-50 p-4">
+                <p class="text-xs text-gray-500">
+                  Transmisi
+                </p>
 
-                <div class="sm:col-span-2">
-                  <label
-                    for="name"
-                    class="text-sm font-medium text-gray-700"
-                  >
-                    Nama Lengkap
-                  </label>
-
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Masukkan nama lengkap"
-                    class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                  />
-                </div>
-
-                <div class="sm:col-span-2">
-                  <label
-                    for="phone"
-                    class="text-sm font-medium text-gray-700"
-                  >
-                    Nomor WhatsApp
-                  </label>
-
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    placeholder="Contoh: 081234567890"
-                    class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                  />
-                </div>
-
+                <p class="mt-1 text-sm font-semibold text-gray-900">
+                  {motor.transmission}
+                </p>
               </div>
 
-              <!-- Tanggal -->
-              <div class="mt-8 border-t border-gray-100 pt-7">
+            </div>
 
-                <h2 class="text-lg font-bold text-gray-900">
-                  Tanggal Rental
-                </h2>
+            <!-- Detail Link -->
+            <div class="mt-5 border-t border-gray-100 pt-5">
+              <a
+                href={`/motor/${motor.slug}`}
+                class="text-sm font-semibold text-blue-700 transition hover:text-blue-900"
+              >
+                Lihat detail motor
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
 
-                <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          </div>
+        </section>
 
-                  <div>
-                    <label
-                      for="start-date"
-                      class="text-sm font-medium text-gray-700"
-                    >
-                      Tanggal Mulai
-                    </label>
+      </div>
 
-                    <input
-                      id="start-date"
-                      name="start"
-                      type="date"
-                      required
-                      class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
-                  </div>
 
-                  <div>
-                    <label
-                      for="end-date"
-                      class="text-sm font-medium text-gray-700"
-                    >
-                      Tanggal Selesai
-                    </label>
+      <!-- ================================= -->
+      <!-- BOOKING FORM -->
+      <!-- ================================= -->
+      <section
+        class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
+      >
 
-                    <input
-                      id="end-date"
-                      name="end"
-                      type="date"
-                      required
-                      class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    />
-                  </div>
+        <form id="booking-form">
 
-                </div>
+          <!-- Form Header -->
+          <div class="border-b border-gray-100 pb-6">
 
-              </div>
+            <h1
+              class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
+            >
+              Detail Pemesanan
+            </h1>
 
-              <!-- Availability -->
-              <div class="mt-5">
+            <p class="mt-2 text-sm leading-6 text-gray-500">
+              Lengkapi data di bawah ini untuk melakukan booking motor.
+            </p>
 
-                <button
-                  type="button"
-                  id="check-availability"
-                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+          </div>
+
+
+          <!-- ================================= -->
+          <!-- DATA PEMESAN -->
+          <!-- ================================= -->
+          <div class="pt-7">
+
+            <div>
+              <h2 class="text-lg font-bold text-gray-900">
+                Data Pemesan
+              </h2>
+
+              <p class="mt-1 text-sm text-gray-500">
+                Masukkan data yang dapat dihubungi.
+              </p>
+            </div>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+
+              <!-- Name -->
+              <div class="sm:col-span-2">
+                <label
+                  for="name"
+                  class="text-sm font-medium text-gray-700"
                 >
-                  <CalendarDays size={18} />
-                  Cek Ketersediaan
-                </button>
+                  Nama Lengkap
+                </label>
 
-                <div
-                  id="availability-message"
-                  class="mt-4 hidden rounded-xl px-4 py-3 text-sm"
-                ></div>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Masukkan nama lengkap"
+                  class="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                />
+              </div>
+
+              <!-- Phone -->
+              <div class="sm:col-span-2">
+                <label
+                  for="phone"
+                  class="text-sm font-medium text-gray-700"
+                >
+                  Nomor WhatsApp
+                </label>
+
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="Contoh: 081234567890"
+                  class="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                />
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ================================= -->
+          <!-- TANGGAL RENTAL -->
+          <!-- ================================= -->
+          <div class="mt-8 border-t border-gray-100 pt-7">
+
+            <div>
+              <h2 class="text-lg font-bold text-gray-900">
+                Tanggal Rental
+              </h2>
+
+              <p class="mt-1 text-sm text-gray-500">
+                Pilih tanggal mulai dan selesai rental.
+              </p>
+            </div>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+
+              <!-- Start -->
+              <div>
+                <label
+                  for="start-date"
+                  class="text-sm font-medium text-gray-700"
+                >
+                  Tanggal Mulai
+                </label>
+
+                <input
+                  id="start-date"
+                  name="start"
+                  type="date"
+                  required
+                  class="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                />
+              </div>
+
+              <!-- End -->
+              <div>
+                <label
+                  for="end-date"
+                  class="text-sm font-medium text-gray-700"
+                >
+                  Tanggal Selesai
+                </label>
+
+                <input
+                  id="end-date"
+                  name="end"
+                  type="date"
+                  required
+                  class="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                />
+              </div>
+
+            </div>
+
+
+            <!-- Availability -->
+            <div class="mt-5">
+
+              <button
+                type="button"
+                id="check-availability"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <CalendarDays size={18} />
+                Cek Ketersediaan
+              </button>
+
+              <div
+                id="availability-message"
+                class="mt-4 hidden rounded-xl px-4 py-3 text-sm"
+              ></div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ================================= -->
+          <!-- SUMMARY -->
+          <!-- ================================= -->
+          <div class="mt-8 border-t border-gray-100 pt-7">
+
+            <div
+              class="rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6"
+            >
+
+              <div class="flex items-center justify-between gap-4">
+
+                <div>
+                  <h2 class="font-bold text-gray-900">
+                    Ringkasan Pemesanan
+                  </h2>
+
+                  <p class="mt-1 text-xs text-gray-500">
+                    Perkiraan biaya rental
+                  </p>
+                </div>
+
+                <Bike
+                  size={22}
+                  class="shrink-0 text-blue-600"
+                />
 
               </div>
 
-              <!-- Summary -->
-              <div class="mt-8 rounded-2xl bg-blue-50 p-5">
 
-                <h2 class="font-bold text-gray-900">
-                  Ringkasan Pemesanan
-                </h2>
+              <div class="mt-5 space-y-3 text-sm">
 
-                <div class="mt-4 space-y-3 text-sm">
+                <!-- Motor -->
+                <div class="flex items-start justify-between gap-6">
+                  <span class="text-gray-500">
+                    Motor
+                  </span>
 
-                  <div class="flex justify-between gap-4">
-                    <span class="text-gray-500">
-                      Motor
-                    </span>
+                  <span class="text-right font-medium text-gray-900">
+                    {motor.name}
+                  </span>
+                </div>
 
-                    <span class="font-medium text-gray-900">
-                      {motor.name}
-                    </span>
-                  </div>
+                <!-- Price -->
+                <div class="flex items-center justify-between gap-6">
+                  <span class="text-gray-500">
+                    Harga / hari
+                  </span>
 
-                  <div class="flex justify-between gap-4">
-                    <span class="text-gray-500">
-                      Harga / hari
-                    </span>
+                  <span class="font-medium text-gray-900">
+                    Rp{formatPrice(motor.price_per_day)}
+                  </span>
+                </div>
 
-                    <span class="font-medium text-gray-900">
-                      Rp{formatPrice(motor.price_per_day)}
-                    </span>
-                  </div>
+                <!-- Duration -->
+                <div class="flex items-center justify-between gap-6">
+                  <span class="text-gray-500">
+                    Durasi
+                  </span>
 
-                  <div class="flex justify-between gap-4">
-                    <span class="text-gray-500">
-                      Durasi
+                  <span
+                    id="duration"
+                    class="text-right font-medium text-gray-900"
+                  >
+                    0 hari
+                  </span>
+                </div>
+
+                <!-- Total -->
+                <div class="border-t border-blue-100 pt-4">
+
+                  <div class="flex items-center justify-between gap-6">
+
+                    <span class="font-semibold text-gray-900">
+                      Estimasi Total
                     </span>
 
                     <span
-                      id="duration"
-                      class="font-medium text-gray-900"
+                      id="total-price"
+                      class="text-lg font-bold text-orange-500"
                     >
-                      0 hari
+                      Rp0
                     </span>
-                  </div>
 
-                  <div class="border-t border-blue-100 pt-3">
-                    <div class="flex justify-between gap-4">
-
-                      <span class="font-semibold text-gray-900">
-                        Estimasi Total
-                      </span>
-
-                      <span
-                        id="total-price"
-                        class="text-lg font-bold text-orange-500"
-                      >
-                        Rp0
-                      </span>
-
-                    </div>
                   </div>
 
                 </div>
+
               </div>
 
-              <!-- Submit -->
-              <button
-                type="submit"
-                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-4 text-sm font-semibold text-white transition hover:bg-orange-600 hover:shadow-lg"
-              >
-                <MessageCircle size={19} />
-                Konfirmasi via WhatsApp
-              </button>
+            </div>
 
-              <p class="mt-3 text-center text-xs leading-5 text-gray-500">
-                Setelah menekan tombol, kamu akan diarahkan ke WhatsApp
-                untuk konfirmasi ketersediaan motor.
-              </p>
+          </div>
 
-            </form>
 
-          </section>
+          <!-- ================================= -->
+          <!-- SUBMIT -->
+          <!-- ================================= -->
+          <div class="mt-6">
 
-        </div>
-      </div>
-    </main>
+            <button
+              type="submit"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-4 text-sm font-semibold text-white transition hover:bg-orange-600 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <MessageCircle size={19} />
+              Konfirmasi via WhatsApp
+            </button>
 
-    <Footer />
+            <p class="mt-3 text-center text-xs leading-5 text-gray-500">
+              Setelah menekan tombol, kamu akan diarahkan ke WhatsApp
+              untuk konfirmasi booking.
+            </p>
+
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<Footer />
   </body>
 </html>
 
