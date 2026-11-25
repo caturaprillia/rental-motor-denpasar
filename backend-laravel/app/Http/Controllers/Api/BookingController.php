@@ -8,7 +8,6 @@ use App\Models\Customer;
 use App\Models\Motor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class BookingController extends Controller
@@ -18,11 +17,8 @@ class BookingController extends Controller
         $validated = $request->validate([
             'motor_id' => ['required', 'exists:motors,id'],
             'name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:20'],
-            'id_number' => ['nullable', 'string', 'max:50'],
-            'start_date' => ['required', 'date'],
-            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
-            'notes' => ['nullable', 'string'],
+            'email' => ['required', 'email', 'max:255'],
+            'data_consent' => ['required', 'accepted'],
         ]);
 
         $motor = Motor::where('id', $validated['motor_id'])
@@ -36,51 +32,25 @@ class BookingController extends Controller
             ], 404);
         }
 
-        $hasConflict = Booking::where('motor_id', $motor->id)
-    ->whereIn('status', ['pending', 'confirmed'])
-    ->whereDate('start_date', '<=', $validated['end_date'])
-    ->whereDate('end_date', '>=', $validated['start_date'])
-    ->exists();
-
-if ($hasConflict) {
-    return response()->json([
-        'success' => false,
-        'message' => 'Motor sudah dibooking pada tanggal tersebut.',
-    ], 409);
-}
-
-        $startDate = Carbon::parse($validated['start_date']);
-        $endDate = Carbon::parse($validated['end_date']);
-
-        $duration = $startDate->diffInDays($endDate);
-
-        if ($duration < 1) {
-            $duration = 1;
-        }
-
+        // Cari customer berdasarkan email.
+        // Jika belum ada, buat customer baru.
         $customer = Customer::updateOrCreate(
             [
-                'phone' => $validated['phone'],
+                'email' => $validated['email'],
             ],
             [
                 'name' => $validated['name'],
-                'id_number' => $validated['id_number'] ?? null,
             ]
         );
 
-        $totalPrice = $motor->price_per_day * $duration;
-
+        // Buat booking awal.
         $booking = Booking::create([
             'booking_code' => 'BKG-' . strtoupper(Str::random(8)),
             'motor_id' => $motor->id,
             'customer_id' => $customer->id,
-            'start_date' => $startDate,
-            'end_date' => $endDate,
-            'duration' => $duration,
-            'price_per_day' => $motor->price_per_day,
-            'total_price' => $totalPrice,
             'status' => 'pending',
-            'notes' => $validated['notes'] ?? null,
+            'data_consent' => true,
+            'data_consent_at' => now(),
         ]);
 
         $booking->load([
@@ -88,9 +58,9 @@ if ($hasConflict) {
             'customer',
         ]);
 
-                return response()->json([
+        return response()->json([
             'success' => true,
-            'message' => 'Booking berhasil dibuat.',
+            'message' => 'Booking berhasil dibuat. Silakan lanjutkan diskusi melalui WhatsApp.',
             'data' => $booking,
         ], 201);
     }

@@ -20,6 +20,8 @@ class Booking extends Model
         'total_price',
         'status',
         'notes',
+        'data_consent',
+        'data_consent_at',
     ];
 
     protected $casts = [
@@ -28,6 +30,8 @@ class Booking extends Model
         'duration' => 'integer',
         'price_per_day' => 'integer',
         'total_price' => 'integer',
+        'data_consent' => 'boolean',
+        'data_consent_at' => 'datetime',
     ];
 
     public function motor()
