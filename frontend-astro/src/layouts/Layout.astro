@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import CookieBanner from "../components/CookieBanner.astro";
 
 interface Props {
   title?: string;
@@ -10,14 +11,14 @@ interface Props {
 }
 
 const {
-  title = "Rental Motor Denpasar | Sewa Motor di Bali",
-  description = "Rental motor Denpasar untuk kebutuhan perjalanan di Bali. Temukan berbagai pilihan motor terawat dengan harga transparan dan proses booking yang mudah.",
-  canonical = "https://rentalmotordenpasar.com/",
-  image = "https://rentalmotordenpasar.com/images/hero-rental1.jpg",
+  title = "Sewa Motor Canggu | Sewa Motor di Bali",
+  description = "Sewa motor Canggu untuk kebutuhan perjalanan di Bali. Temukan berbagai pilihan motor terawat dengan harga transparan dan proses booking yang mudah.",
+  canonical = "https://sewamotorcanggu.com/",
+  image = "https://sewamotorcanggu.com/images/hero-rental1.jpg",
   noindex = false,
 } = Astro.props;
 
-const siteName = "Rental Motor Denpasar";
+const siteName = "Sewa Motor Canggu";
 ---
 
 <!doctype html>
@@ -59,5 +60,6 @@ const siteName = "Rental Motor Denpasar";
 
   <body class="bg-white text-gray-900 antialiased">
     <slot />
+    <CookieBanner />
   </body>
 </html>

@@ -34,13 +34,13 @@
             @csrf
             @method('PUT')
 
-            {{-- Pertanyaan --}}
+            {{-- Pertanyaan (Indonesia) --}}
             <div>
                 <label
                     for="question"
                     class="mb-2 block text-sm font-semibold text-gray-700"
                 >
-                    Pertanyaan
+                    Pertanyaan (Indonesia)
                 </label>
 
                 <input
@@ -61,19 +61,19 @@
                 @enderror
             </div>
 
-            {{-- Jawaban --}}
+            {{-- Jawaban (Indonesia) --}}
             <div>
                 <label
                     for="answer"
                     class="mb-2 block text-sm font-semibold text-gray-700"
                 >
-                    Jawaban
+                    Jawaban (Indonesia)
                 </label>
 
                 <textarea
                     id="answer"
                     name="answer"
-                    rows="7"
+                    rows="5"
                     class="w-full rounded-xl border border-gray-300 px-4 py-3
                            text-sm outline-none transition
                            focus:border-blue-500 focus:ring-2
@@ -81,6 +81,61 @@
                 >{{ old('answer', $faq->answer) }}</textarea>
 
                 @error('answer')
+                    <p class="mt-1 text-sm text-red-600">
+                        {{ $message }}
+                    </p>
+                @enderror
+            </div>
+
+            {{-- Pertanyaan (English) --}}
+            <div class="border-t border-gray-100 pt-6">
+                <label
+                    for="question_en"
+                    class="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                    Question (English)
+                </label>
+
+                <input
+                    type="text"
+                    id="question_en"
+                    name="question_en"
+                    value="{{ old('question_en', $faq->question_en) }}"
+                    placeholder="Example: Can I book a motorbike online?"
+                    class="w-full rounded-xl border border-gray-300 px-4 py-3
+                           text-sm outline-none transition
+                           focus:border-blue-500 focus:ring-2
+                           focus:ring-blue-100"
+                >
+
+                @error('question_en')
+                    <p class="mt-1 text-sm text-red-600">
+                        {{ $message }}
+                    </p>
+                @enderror
+            </div>
+
+            {{-- Jawaban (English) --}}
+            <div>
+                <label
+                    for="answer_en"
+                    class="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                    Answer (English)
+                </label>
+
+                <textarea
+                    id="answer_en"
+                    name="answer_en"
+                    rows="5"
+                    placeholder="Write the English answer here..."
+                    class="w-full rounded-xl border border-gray-300 px-4 py-3
+                           text-sm outline-none transition
+                           focus:border-blue-500 focus:ring-2
+                           focus:ring-blue-100"
+                >{{ old('answer_en', $faq->answer_en) }}</textarea>
+
+                @error('answer_en')
                     <p class="mt-1 text-sm text-red-600">
                         {{ $message }}
                     </p>

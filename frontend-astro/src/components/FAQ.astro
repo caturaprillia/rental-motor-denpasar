@@ -15,7 +15,7 @@ try {
 }
 ---
 
-<section class="bg-white py-20">
+<section id="faq" class="bg-white py-20">
     <div class="mx-auto max-w-4xl px-6 lg:px-8">
 
         <!-- Heading -->
@@ -29,7 +29,7 @@ try {
             </h2>
 
             <p class="mt-4 text-gray-600">
-                Temukan jawaban untuk pertanyaan seputar rental motor di Denpasar.
+                Temukan jawaban untuk pertanyaan seputar sewa motor di Canggu.
             </p>
         </div>
 
@@ -47,7 +47,10 @@ try {
                                    justify-between gap-4 px-6 py-5
                                    font-semibold text-gray-900"
                         >
-                            <span>
+                            <span
+                                data-lang-id={faq.question}
+                                data-lang-en={faq.question_en || faq.question}
+                            >
                                 {faq.question}
                             </span>
 
@@ -61,7 +64,11 @@ try {
                         </summary>
 
                         <div class="border-t border-gray-200 px-6 py-5">
-                            <p class="leading-7 text-gray-600">
+                            <p
+                                class="leading-7 text-gray-600"
+                                data-lang-id={faq.answer}
+                                data-lang-en={faq.answer_en || faq.answer}
+                            >
                                 {faq.answer}
                             </p>
                         </div>

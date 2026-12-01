@@ -3,52 +3,47 @@ import Layout from "../../layouts/Layout.astro";
 
 import {
   Bike,
-  Gauge,
-  Users,
-  Settings2,
   Search,
-  ArrowRight,
+  RotateCcw,
   MessageCircle,
 } from "lucide-astro";
 
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import MotorCard from "../../components/MotorCard.astro";
-import { getMotorImageUrl } from "../../utils/motor-image";
 
 const API_URL = import.meta.env.PUBLIC_API_URL;
 
-const response = await fetch(`${API_URL}/motors`);
+let motors = [];
 
-if (!response.ok) {
-  throw new Error("Gagal mengambil data motor.");
+try {
+  const response = await fetch(`${API_URL}/motors`);
+
+  if (response.ok) {
+    const result = await response.json();
+    motors = result.data ?? [];
+  }
+} catch (error) {
+  console.error("Gagal mengambil data motor:", error);
 }
-
-const result = await response.json();
-
-const motors = result.data;
-
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat("id-ID").format(price);
-};
 ---
 <Layout
-  title="Daftar Motor | Rental Motor Denpasar"
-  description="Lihat pilihan motor rental di Denpasar. Tersedia berbagai motor matic dengan harga rental terjangkau untuk kebutuhan perjalanan di Bali."
-  canonical="https://rentalmotordenpasar.com/motor"
+  title="Daftar Motor | Sewa Motor Canggu"
+  description="Lihat pilihan motor sewa di Canggu. Tersedia berbagai motor matic dengan harga sewa terjangkau untuk kebutuhan perjalanan di Bali."
+  canonical="https://sewamotorcanggu.com/motor"
 >
   <Header />
 
   <main>
       <!-- Page Header -->
-      <section class="bg-blue-700">
+      <section class="bg-gradient-to-r from-orange-600 to-orange-500">
         <div class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
           <div class="max-w-3xl">
             <span
               class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white"
             >
               <Bike size={17} />
-              Rental Motor Denpasar
+              Sewa Motor Canggu
             </span>
 
             <h1
@@ -58,10 +53,10 @@ const formatPrice = (price: number) => {
             </h1>
 
             <p
-              class="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg"
+              class="mt-5 max-w-2xl text-base leading-7 text-orange-100 sm:text-lg"
             >
               Temukan berbagai pilihan motor untuk kebutuhan perjalanan di
-              Denpasar dan sekitarnya. Pilih motor, lihat detailnya, lalu
+              Canggu dan sekitarnya. Pilih motor, lihat detailnya, lalu
               lakukan booking dengan mudah.
             </p>
           </div>
@@ -69,7 +64,7 @@ const formatPrice = (price: number) => {
       </section>
 
       <!-- Motor Catalog -->
-      <section class="py-12 sm:py-16">
+      <section class="bg-gray-50 py-12 sm:py-16">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
 
           <!-- Section Heading -->
@@ -93,38 +88,39 @@ const formatPrice = (price: number) => {
             </div>
 
             <div
-              class="inline-flex w-fit items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700"
+              class="inline-flex w-fit items-center gap-2 rounded-full bg-orange-50 px-4 py-2 text-sm font-medium text-orange-700"
             >
               <Bike size={17} />
-              {motors.length} pilihan motor
+              <span id="motor-count">{motors.length}</span> pilihan motor
             </div>
           </div>
 
           <!-- Search / Filter -->
-          <div
-            class="mt-8 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+          <form
+            id="motor-filter-form"
+            class="mt-8 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm"
           >
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
 
               <!-- Search -->
-              <div class="relative lg:col-span-1">
+              <div class="relative sm:col-span-2 lg:col-span-4">
                 <Search
                   size={19}
-                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                  class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
                 />
 
                 <input
                   id="motor-search"
                   type="text"
                   placeholder="Cari nama motor..."
-                  class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
                 />
               </div>
 
               <!-- Brand -->
               <select
                 id="brand-filter"
-                class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100 lg:col-span-3"
               >
                 <option value="all">Semua Merek</option>
                 <option value="Honda">Honda</option>
@@ -134,134 +130,60 @@ const formatPrice = (price: number) => {
               <!-- Transmission -->
               <select
                 id="transmission-filter"
-                class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100 lg:col-span-2"
               >
                 <option value="all">Semua Transmisi</option>
                 <option value="Automatic">Automatic</option>
                 <option value="Manual">Manual</option>
               </select>
 
+              <!-- Action Buttons -->
+              <div class="flex gap-2 sm:col-span-2 lg:col-span-3">
+                <button
+                  id="search-button"
+                  type="submit"
+                  class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                >
+                  <Search size={17} />
+                  <span>Cari</span>
+                </button>
+
+                <button
+                  id="reset-button"
+                  type="button"
+                  class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-700 transition hover:bg-orange-100 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                >
+                  <RotateCcw size={17} />
+                  <span>Reset</span>
+                </button>
+              </div>
+
             </div>
-          </div>
+          </form>
 
           <!-- Motor Grid -->
           <div
             id="motor-grid"
-            class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
           >
             {
               motors.map((motor) => (
-                <article
-                  class="motor-card group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                <div
+                  class="motor-card"
                   data-name={motor.name.toLowerCase()}
                   data-brand={motor.brand}
                   data-transmission={motor.transmission}
                 >
-
-                  <!-- Image -->
-                  <div class="relative overflow-hidden bg-gray-100">
-
-                    <img
-                      src={getMotorImageUrl(motor.image)}
-                      alt={`${motor.name} rental motor Denpasar`}
-                      class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-
-                    <!-- Brand -->
-                    <span
-                      class="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm"
-                    >
-                      {motor.brand}
-                    </span>
-
-                  </div>
-
-                  <!-- Content -->
-                  <div class="p-6">
-
-                    <h3 class="text-xl font-bold text-gray-900">
-                      {motor.name}
-                    </h3>
-
-                    <!-- Specifications -->
-                    <div class="mt-5 grid grid-cols-3 gap-2">
-
-                      <div class="rounded-xl bg-gray-50 p-3 text-center">
-                        <Gauge
-                          size={18}
-                          class="mx-auto text-blue-600"
-                        />
-
-                        <p class="mt-2 text-xs text-gray-500">
-                          Mesin
-                        </p>
-
-                        <p class="mt-1 text-sm font-semibold text-gray-900">
-                          {motor.cc} cc
-                        </p>
-                      </div>
-
-                      <div class="rounded-xl bg-gray-50 p-3 text-center">
-                        <Settings2
-                          size={18}
-                          class="mx-auto text-blue-600"
-                        />
-
-                        <p class="mt-2 text-xs text-gray-500">
-                          Transmisi
-                        </p>
-
-                        <p class="mt-1 text-sm font-semibold text-gray-900">
-                          {motor.transmission}
-                        </p>
-                      </div>
-
-                      <div class="rounded-xl bg-gray-50 p-3 text-center">
-                        <Users
-                          size={18}
-                          class="mx-auto text-blue-600"
-                        />
-
-                        <p class="mt-2 text-xs text-gray-500">
-                          Kapasitas
-                        </p>
-
-                        <p class="mt-1 text-sm font-semibold text-gray-900">
-                          {motor.capacity} orang
-                        </p>
-                      </div>
-
-                    </div>
-
-                    <!-- Price + Button -->
-                    <div class="mt-6 flex items-end justify-between gap-4">
-
-                      <div>
-                        <p class="text-xs text-gray-500">
-                          Mulai dari
-                        </p>
-
-                        <p class="mt-1 text-lg font-bold text-orange-500">
-                          Rp{formatPrice(motor.price_per_day)}
-                          <span class="text-xs font-medium text-gray-500">
-                            /hari
-                          </span>
-                        </p>
-                      </div>
-
-                      <a
-                        href={`/motor/${motor.slug}`}
-                        class="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 hover:shadow-md"
-                      >
-                        Detail
-                        <ArrowRight size={17} />
-                      </a>
-
-                    </div>
-
-                  </div>
-                </article>
+                  <MotorCard
+                    brand={motor.brand}
+                    name={motor.name}
+                    transmission={motor.transmission}
+                    capacity={motor.capacity}
+                    price={`Rp${Number(motor.price_per_day).toLocaleString("id-ID")}`}
+                    image={motor.image}
+                    slug={motor.slug}
+                  />
+                </div>
               ))
             }
           </div>
@@ -269,11 +191,14 @@ const formatPrice = (price: number) => {
           <!-- Empty State -->
           <div
             id="empty-state"
-            class="mt-8 hidden rounded-2xl border border-gray-200 bg-white px-6 py-12 text-center"
+            class:list={[
+              "mt-8 rounded-2xl border border-gray-200 bg-white px-6 py-12 text-center",
+              motors.length > 0 && "hidden",
+            ]}
           >
             <Bike
               size={40}
-              class="mx-auto text-gray-300"
+              class="mx-auto text-orange-300"
             />
 
             <h3 class="mt-4 text-lg font-bold text-gray-900">
@@ -289,13 +214,13 @@ const formatPrice = (price: number) => {
       </section>
 
       <!-- CTA -->
-      <section class="pb-14 sm:pb-16">
+      <section class="bg-gray-50 pb-14 sm:pb-16">
         <div class="mx-auto max-w-7xl px-5 lg:px-8">
           <div
-            class="rounded-3xl bg-blue-700 px-6 py-10 text-center text-white sm:px-10"
+            class="rounded-3xl bg-orange-950 px-6 py-10 text-center text-white sm:px-10"
           >
             <div
-              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10"
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/20 text-orange-300"
             >
               <MessageCircle size={28} />
             </div>
@@ -305,14 +230,16 @@ const formatPrice = (price: number) => {
             </h2>
 
             <p
-              class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-blue-100 sm:text-base"
+              class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-orange-100/80 sm:text-base"
             >
               Hubungi kami untuk mendapatkan informasi mengenai pilihan motor
               yang sesuai dengan kebutuhan perjalananmu.
             </p>
 
             <a
-              href="https://wa.me/6281234567890"
+              href="https://wa.me/6285161346696"
+              target="_blank"
+              rel="noopener noreferrer"
               class="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-600 hover:shadow-lg"
             >
               <MessageCircle size={18} />
@@ -326,11 +253,14 @@ const formatPrice = (price: number) => {
     <Footer />
 
   <script>
-    const searchInput = document.querySelector("#motor-search");
-    const brandFilter = document.querySelector("#brand-filter");
-    const transmissionFilter = document.querySelector("#transmission-filter");
-    const cards = document.querySelectorAll(".motor-card");
-    const emptyState = document.querySelector("#empty-state");
+    const filterForm = document.querySelector<HTMLFormElement>("#motor-filter-form");
+    const searchInput = document.querySelector<HTMLInputElement>("#motor-search");
+    const brandFilter = document.querySelector<HTMLSelectElement>("#brand-filter");
+    const transmissionFilter = document.querySelector<HTMLSelectElement>("#transmission-filter");
+    const resetButton = document.querySelector<HTMLButtonElement>("#reset-button");
+    const cards = document.querySelectorAll<HTMLElement>(".motor-card");
+    const emptyState = document.querySelector<HTMLElement>("#empty-state");
+    const motorCount = document.querySelector<HTMLElement>("#motor-count");
 
     function filterMotors() {
       const search = searchInput?.value.toLowerCase().trim() ?? "";
@@ -363,12 +293,30 @@ const formatPrice = (price: number) => {
         }
       });
 
+      if (motorCount) {
+        motorCount.textContent = String(visibleCount);
+      }
+
       emptyState?.classList.toggle(
         "hidden",
         visibleCount !== 0
       );
     }
 
+    function resetFilters() {
+      if (searchInput) searchInput.value = "";
+      if (brandFilter) brandFilter.value = "all";
+      if (transmissionFilter) transmissionFilter.value = "all";
+      filterMotors();
+      searchInput?.focus();
+    }
+
+    filterForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      filterMotors();
+    });
+
+    resetButton?.addEventListener("click", resetFilters);
     searchInput?.addEventListener("input", filterMotors);
     brandFilter?.addEventListener("change", filterMotors);
     transmissionFilter?.addEventListener("change", filterMotors);

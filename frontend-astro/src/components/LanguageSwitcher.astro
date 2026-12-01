@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-astro";
   <button
     id="language-toggle"
     type="button"
-    class="flex h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-2.5 text-sm font-semibold text-gray-800 shadow-sm transition hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+    class="flex h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-2.5 text-sm font-semibold text-gray-800 shadow-sm transition hover:border-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
     aria-label="Choose language"
     aria-haspopup="true"
     aria-expanded="false"
@@ -32,7 +32,7 @@ import { ChevronDown } from "lucide-astro";
   >
     <button
       type="button"
-      class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition hover:bg-blue-50"
+      class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition hover:bg-orange-50"
       role="menuitemradio"
       aria-checked="true"
       data-language-option="id"
@@ -42,7 +42,7 @@ import { ChevronDown } from "lucide-astro";
     </button>
     <button
       type="button"
-      class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition hover:bg-blue-50"
+      class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition hover:bg-orange-50"
       role="menuitemradio"
       aria-checked="false"
       data-language-option="en"
@@ -62,10 +62,19 @@ import { ChevronDown } from "lucide-astro";
   const currentCode = document.querySelector<HTMLElement>("#language-current-code");
   const languageOptions = document.querySelectorAll<HTMLButtonElement>("[data-language-option]");
 
+  function getLanguageCookie(): "id" | "en" | null {
+    const match = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith("smc_language="));
+    const value = match ? decodeURIComponent(match.split("=")[1]) : null;
+    return value === "en" || value === "id" ? value : null;
+  }
+
   function selectLanguage(language: "id" | "en") {
     const flag = language === "en" ? "/images/english.jpg" : "/images/indonesia.jpg";
 
     localStorage.setItem("site-language", language);
+    document.cookie = `smc_language=${language}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
     applyLanguage(language);
 
     if (currentFlag) currentFlag.src = flag;
@@ -82,7 +91,9 @@ import { ChevronDown } from "lucide-astro";
     window.dispatchEvent(new CustomEvent("site-language-change", { detail: { language } }));
   }
 
-  const savedLanguage = localStorage.getItem("site-language") === "en" ? "en" : "id";
+  const savedLanguage =
+    getLanguageCookie() ??
+    (localStorage.getItem("site-language") === "en" ? "en" : "id");
   selectLanguage(savedLanguage);
 
   languageToggle?.addEventListener("click", () => {

@@ -36,6 +36,7 @@ class MotorController extends Controller
             'price_per_day' => ['required', 'integer', 'min:0'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'description' => ['nullable', 'string'],
+            'description_en' => ['nullable', 'string'],
             'status' => ['nullable', 'boolean'],
         ]);
 
@@ -88,6 +89,7 @@ class MotorController extends Controller
             'price_per_day' => ['required', 'integer', 'min:0'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'description' => ['nullable', 'string'],
+            'description_en' => ['nullable', 'string'],
             'status' => ['nullable', 'boolean'],
         ]);
 

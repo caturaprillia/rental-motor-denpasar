@@ -28,7 +28,9 @@ class FaqController extends Controller
     {
         $validated = $request->validate([
             'question' => ['required', 'string', 'max:255'],
+            'question_en' => ['nullable', 'string', 'max:255'],
             'answer' => ['required', 'string'],
+            'answer_en' => ['nullable', 'string'],
             'status' => ['nullable', 'boolean'],
         ]);
 
@@ -54,7 +56,9 @@ class FaqController extends Controller
     ): RedirectResponse {
         $validated = $request->validate([
             'question' => ['required', 'string', 'max:255'],
+            'question_en' => ['nullable', 'string', 'max:255'],
             'answer' => ['required', 'string'],
+            'answer_en' => ['nullable', 'string'],
             'status' => ['nullable', 'boolean'],
         ]);
 

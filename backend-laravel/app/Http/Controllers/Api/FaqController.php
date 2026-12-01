@@ -17,7 +17,9 @@ class FaqController extends Controller
                 return [
                     'id' => $faq->id,
                     'question' => $faq->question,
+                    'question_en' => $faq->question_en,
                     'answer' => $faq->answer,
+                    'answer_en' => $faq->answer_en,
                 ];
             });
 

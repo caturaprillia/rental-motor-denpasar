@@ -3,7 +3,7 @@ import { Menu, X, Phone } from "lucide-astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 ---
 
-<header class="sticky top-0 z-50 border-b border-blue-100 bg-white/95 shadow-sm backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-orange-100 bg-white/95 shadow-sm backdrop-blur">
   <nav
     class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8"
     aria-label="Main navigation"
@@ -12,60 +12,74 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
 <a
   href="/"
   class="flex items-center gap-2 text-orange-600"
-  aria-label="Rental Motor Denpasar"
+  aria-label="Sewa Motor Canggu"
 >
   <img
     src="/logo/logo.png"
     width="40"
     height="40"
-    alt="Rental Motor Denpasar"
+    alt="Sewa Motor Canggu"
     class="h-10 w-10 object-contain"
   />
 
   <div>
     <span class="font-bold text-orange-600">
-      Rental Motor
+      Sewa Motor
     </span>
 
     <span class="block text-xs text-gray-500">
-      Denpasar
+      Canggu
     </span>
   </div>
 </a>
 
     <!-- Desktop Navigation -->
-    <div class="hidden items-center gap-8 md:flex">
+    <div class="hidden items-center gap-7 md:flex">
       <a
         href="/"
-        class="text-gray-700 transition-colors hover:text-blue-600"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
       >
-        Home
+        Beranda
       </a>
 
       <a
         href="/motor"
-        class="text-gray-700 transition-colors hover:text-blue-600"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
       >
         Motor
       </a>
 
       <a
-        href="/#harga"
-        class="text-gray-700 transition-colors hover:text-blue-600"
-      >
-        Harga
-      </a>
-
-      <a
         href="/#cara-sewa"
-        class="text-gray-700 transition-colors hover:text-blue-600"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
       >
         Cara Sewa
       </a>
 
       <a
+        href="/#area-layanan"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
+      >
+        Area Layanan
+      </a>
+
+      <a
+        href="/#ulasan"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
+      >
+        Ulasan
+      </a>
+
+      <a
+        href="/#faq"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
+      >
+        FAQ
+      </a>
+
+      <a
         href="/#kontak"
-        class="text-gray-700 transition-colors hover:text-blue-600"
+        class="text-sm font-medium text-gray-700 transition-colors hover:text-orange-600"
       >
         Kontak
       </a>
@@ -76,7 +90,7 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
 
       <!-- Desktop CTA -->
       <a
-        href="https://wa.me/6281234567890"
+        href="https://wa.me/6285161346696"
         target="_blank"
         rel="noopener noreferrer"
         class="hidden items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 md:flex"
@@ -89,8 +103,8 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
       <button
         id="menu-button"
         type="button"
-        class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm md:hidden"
-        aria-label="Open navigation menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-orange-600 transition hover:bg-orange-100 md:hidden"
+        aria-label="Buka menu navigasi"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
@@ -103,23 +117,31 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
   <!-- Mobile Menu -->
   <div
     id="mobile-menu"
-    class="mx-4 hidden rounded-2xl border border-white/10 bg-blue-800/95 p-5 backdrop-blur-xl md:hidden"
+    class="mx-4 hidden rounded-2xl border border-orange-800/40 bg-orange-950/95 p-5 backdrop-blur-xl md:hidden"
   >
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-3">
       <a href="/" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
-        Home
+        Beranda
       </a>
 
       <a href="/motor" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
         Motor
       </a>
 
-      <a href="/#harga" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
-        Harga
-      </a>
-
       <a href="/#cara-sewa" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
         Cara Sewa
+      </a>
+
+      <a href="/#area-layanan" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Area Layanan
+      </a>
+
+      <a href="/#ulasan" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        Ulasan
+      </a>
+
+      <a href="/#faq" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
+        FAQ
       </a>
 
       <a href="/#kontak" class="rounded-lg px-3 py-2 text-white hover:bg-white/10">
@@ -127,7 +149,7 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
       </a>
 
       <a
-        href="https://wa.me/6281234567890"
+        href="https://wa.me/6285161346696"
         target="_blank"
         rel="noopener noreferrer"
         class="mt-2 flex items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
@@ -153,5 +175,14 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
 
     menuOpenIcon?.classList.toggle("hidden");
     menuCloseIcon?.classList.toggle("hidden");
+  });
+
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuButton?.setAttribute("aria-expanded", "false");
+      mobileMenu?.classList.add("hidden");
+      menuOpenIcon?.classList.remove("hidden");
+      menuCloseIcon?.classList.add("hidden");
+    });
   });
 </script>

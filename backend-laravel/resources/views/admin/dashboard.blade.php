@@ -505,37 +505,43 @@
                             <td class="px-6 py-4">
 
                                 <p class="font-medium text-gray-900">
-                                    {{ $booking->customer->name }}
+                                    {{ $booking->customer?->name ?? '-' }}
                                 </p>
 
                                 <p class="mt-1 text-xs text-gray-500">
-                                    {{ $booking->customer->phone }}
+                                    {{ $booking->customer?->phone ?: ($booking->customer?->email ?? '-') }}
                                 </p>
 
                             </td>
 
 
                             <td class="px-6 py-4 text-gray-600">
-                                {{ $booking->motor->brand }}
-                                {{ $booking->motor->name }}
+                                {{ $booking->motor?->brand }}
+                                {{ $booking->motor?->name ?? '-' }}
                             </td>
 
 
                             <td class="px-6 py-4 text-gray-600">
 
-                                <p>
-                                    {{ $booking->start_date->format('d M Y') }}
-                                </p>
+                                @if ($booking->start_date && $booking->end_date)
+                                    <p>
+                                        {{ $booking->start_date->format('d M Y') }}
+                                    </p>
 
-                                <p class="mt-1 text-xs text-gray-400">
-                                    s/d {{ $booking->end_date->format('d M Y') }}
-                                </p>
+                                    <p class="mt-1 text-xs text-gray-400">
+                                        s/d {{ $booking->end_date->format('d M Y') }}
+                                    </p>
+                                @else
+                                    <p class="text-xs text-gray-400">
+                                        Belum ditentukan
+                                    </p>
+                                @endif
 
                             </td>
 
 
                             <td class="px-6 py-4 font-semibold text-gray-900">
-                                Rp{{ number_format($booking->total_price, 0, ',', '.') }}
+                                {{ $booking->total_price !== null ? 'Rp' . number_format($booking->total_price, 0, ',', '.') : '-' }}
                             </td>
 
 

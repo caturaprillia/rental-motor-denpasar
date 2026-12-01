@@ -1,54 +1,99 @@
 export const translations: Record<string, string> = {
+  // Navigation & Header
+  "Main navigation": "Main navigation",
   "Navigasi utama": "Main navigation",
-  "Rental Motor Denpasar": "Denpasar Motorbike Rental",
+  "Sewa Motor Canggu": "Canggu Motorbike Rental",
+  "Sewa Motor": "Motorbike Rental",
+  "Rental Motor": "Motorbike Rental",
   Beranda: "Home",
+  Home: "Home",
+  Motor: "Motorbikes",
   "Daftar Motor": "Motorbike Fleet",
   Harga: "Pricing",
   "Harga Rental": "Rental Prices",
   "Cara Sewa": "How to Rent",
+  "Area Layanan": "Service Areas",
+  Ulasan: "Reviews",
+  FAQ: "FAQ",
   Kontak: "Contact",
   Booking: "Book Now",
   "Booking Sekarang": "Book Now",
   "Buka menu navigasi": "Open navigation menu",
-  "Choose language": "Pilih bahasa",
-  "Select language": "Pilih bahasa",
+  "Choose language": "Choose language",
+  "Select language": "Select language",
   "Bahasa Indonesia": "Indonesian",
   Indonesia: "Indonesian",
-  "Rental Motor": "Motorbike Rental",
-  "Rental motor di Denpasar untuk membantu perjalananmu menjelajahi Bali dengan lebih mudah dan nyaman.":
-    "Rent a motorbike in Denpasar and explore Bali with greater ease and comfort.",
+
+  // Footer
+  "Sewa motor di Canggu untuk membantu perjalananmu menjelajahi Bali dengan lebih mudah dan nyaman.":
+    "Rent a motorbike in Canggu and explore Bali with greater ease and comfort.",
   Navigasi: "Navigation",
   "Hubungi Kami": "Contact Us",
   "Ikuti Kami": "Follow Us",
   "Dapatkan informasi terbaru mengenai motor dan layanan rental kami.":
     "Get the latest updates about our motorbikes and rental services.",
   "Chat melalui WhatsApp": "Chat with us on WhatsApp",
-  "Rental Motor Denpasar. Hak cipta dilindungi.":
-    "Denpasar Motorbike Rental. All rights reserved.",
+  "Sewa Motor Canggu. Hak cipta dilindungi.":
+    "Canggu Motorbike Rental. All rights reserved.",
   "Kebijakan Privasi": "Privacy Policy",
   Ketentuan: "Terms",
-  "Pilihan Motor": "Featured Motorbikes",
-  "Rental Motor Denpasar untuk Perjalananmu di Bali":
-    "Denpasar Motorbike Rental for Your Trip to Bali",
-  "Temukan motor yang nyaman dan sesuai kebutuhan perjalananmu. Booking mudah, proses cepat, dan siap menemani perjalananmu di Denpasar.":
-    "Find a comfortable motorbike that suits your trip. Easy booking and a quick process, ready to accompany you around Denpasar.",
+
+  // Hero
+  "Sewa Motor Canggu untuk Perjalananmu di Bali":
+    "Canggu Motorbike Rental for Your Trip to Bali",
+  "Temukan motor yang nyaman dan sesuai kebutuhan perjalananmu. Booking mudah, proses cepat, dan siap menemani perjalananmu di Canggu.":
+    "Find a comfortable motorbike that suits your trip. Easy booking and a quick process, ready to accompany you around Canggu.",
   "Lihat Motor": "View Motorbikes",
   "Booking via WhatsApp": "Book via WhatsApp",
+  "Sewa motor di Canggu Bali": "Motorbike rental in Canggu, Bali",
+  "Sewa motor untuk perjalanan di Canggu": "Motorbike rental for traveling around Canggu",
+  "Motor rental untuk menjelajahi Bali": "Rental motorbike for exploring Bali",
+
+  // Featured Motors & Motor Card
+  "Pilihan Motor": "Featured Motorbikes",
   "Motor Pilihan untuk Perjalananmu": "Motorbikes for Your Journey",
-  "Pilih motor yang sesuai dengan kebutuhan perjalananmu di Denpasar dan area sekitar Bali.":
-    "Choose a motorbike that suits your trip in Denpasar and the surrounding areas of Bali.",
+  "Pilih motor yang sesuai dengan kebutuhan perjalananmu di Canggu dan area sekitar Bali.":
+    "Choose a motorbike that suits your trip in Canggu and the surrounding areas of Bali.",
   "Lihat Semua Motor": "View All Motorbikes",
+  "Belum ada data motor yang tersedia.": "No motorbikes available yet.",
   Mesin: "Engine",
   Transmisi: "Transmission",
   Otomatis: "Automatic",
+  Automatic: "Automatic",
+  Manual: "Manual",
   Kapasitas: "Capacity",
-  "2 Orang": "2 people",
-  "2 orang": "2 people",
   Status: "Availability",
   Tersedia: "Available",
   "Mulai dari": "Starting at",
   "/hari": "/day",
+  "/ hari": "/ day",
   Detail: "Details",
+
+  // Motor Catalog Page (/motor)
+  "Daftar Motor | Sewa Motor Canggu": "Motorbike Fleet | Canggu Motorbike Rental",
+  "Lihat pilihan motor sewa di Canggu. Tersedia berbagai motor matic dengan harga sewa terjangkau untuk kebutuhan perjalanan di Bali.":
+    "Browse our motorbikes for rent in Canggu. Well-maintained scooters at affordable daily rates for exploring Bali.",
+  "Pilih Motor yang Cocok untuk Perjalananmu": "Choose the Right Motorbike for Your Trip",
+  "Temukan berbagai pilihan motor untuk kebutuhan perjalanan di Canggu dan sekitarnya. Pilih motor, lihat detailnya, lalu lakukan booking dengan mudah.":
+    "Discover a wide selection of motorbikes for your trip in Canggu and surrounding areas. Pick a bike, view its details, and book with ease.",
+  "Motor Rental Tersedia": "Available Motorbikes",
+  "Pilih motor sesuai kebutuhan perjalananmu.": "Choose a motorbike that fits your travel needs.",
+  "pilihan motor": "motorbikes available",
+  "Cari nama motor...": "Search motorbike name...",
+  "Semua Merek": "All Brands",
+  "Semua Transmisi": "All Transmissions",
+  Cari: "Search",
+  Reset: "Reset",
+  "Motor tidak ditemukan": "No motorbikes found",
+  "Coba gunakan kata kunci atau filter yang berbeda.":
+    "Try using a different keyword or filter.",
+  "Masih bingung memilih motor?": "Still unsure which motorbike to choose?",
+  "Hubungi kami untuk mendapatkan informasi mengenai pilihan motor yang sesuai dengan kebutuhan perjalananmu.":
+    "Contact us for recommendations on the best motorbike for your trip.",
+  "Tanya via WhatsApp": "Ask via WhatsApp",
+
+  // Why Choose Us
+  "Alasan Memilih Sewa Motor Canggu": "Why Choose Canggu Motorbike Rental",
   "Motor Terawat": "Well-Maintained Motorbikes",
   "Setiap motor diperiksa dan dirawat secara berkala untuk menjaga kenyamanan perjalanan.":
     "Every motorbike is regularly inspected and maintained for a comfortable ride.",
@@ -61,13 +106,14 @@ export const translations: Record<string, string> = {
   "Customer Support": "Customer Support",
   "Tim kami siap membantu kebutuhan rental dan pertanyaanmu selama masa penyewaan.":
     "Our team is ready to help with your rental needs and questions throughout your rental period.",
-  "Alasan Memilih Rental Motor Kami": "Why Choose Our Motorbike Rental",
+
+  // How to Rent
   "Sewa Motor dengan Mudah": "Rent a Motorbike with Ease",
   "Proses rental motor yang sederhana dan cepat. Ikuti langkah berikut untuk mendapatkan motor pilihanmu.":
     "Our rental process is simple and quick. Follow these steps to get the motorbike you want.",
   "Pilih Motor": "Choose a Motorbike",
-  "Pilih motor yang sesuai dengan kebutuhan perjalananmu di Denpasar dan Bali.":
-    "Choose a motorbike that suits your trip in Denpasar and Bali.",
+  "Pilih motor yang sesuai dengan kebutuhan perjalananmu di Canggu dan Bali.":
+    "Choose a motorbike that suits your trip in Canggu and Bali.",
   "Tentukan Tanggal": "Choose Your Dates",
   "Tentukan tanggal dan durasi rental sesuai dengan rencana perjalananmu.":
     "Select rental dates and duration to match your travel plans.",
@@ -77,188 +123,215 @@ export const translations: Record<string, string> = {
   "Ambil Motor": "Pick Up Your Motorbike",
   "Motor siap digunakan. Ambil motor sesuai lokasi dan waktu yang telah disepakati.":
     "Your motorbike is ready. Pick it up at the agreed location and time.",
-  "Motor rental di Denpasar Bali": "Motorbike rental in Denpasar, Bali",
+  "Motor sewa di Canggu Bali": "Motorbike rental in Canggu, Bali",
   "Perjalanan menggunakan motor rental di Bali": "Traveling by rental motorbike in Bali",
-  "Area Layanan": "Service Areas",
-  "Rental Motor di Denpasar": "Motorbike Rental in Denpasar",
+
+  // Area Services
+  "Sewa Motor di Canggu": "Motorbike Rental in Canggu",
   "dan Sekitarnya": "and Surrounding Areas",
-  "Denpasar & sekitarnya": "Denpasar & surrounding areas",
-  "Area utama": "Main area",
-  "Kawasan pantai": "Coastal area",
-  "Pusat kota": "City center",
-  "Denpasar Selatan": "South Denpasar",
-  "Denpasar Timur": "East Denpasar",
-  "Pilih area tujuanmu dari daftar berikut. Untuk lokasi di luar area utama, silakan hubungi kami terlebih dahulu untuk memastikan ketersediaan layanan.":
-    "Choose your destination from the list below. For locations outside our main service area, contact us first to confirm availability.",
-  "Area sekitar": "Nearby areas",
-  "Tidak menemukan lokasi kamu?": "Can't find your location?",
-  "Hubungi kami untuk mengecek ketersediaan area.":
-    "Contact us to check service availability in your area.",
-  "Cek Area": "Check Area",
-  "Pertanyaan yang Sering": "Frequently Asked",
-  Ditanyakan: "Questions",
-  "Temukan jawaban atas pertanyaan umum sebelum melakukan booking rental motor.":
-    "Find answers to common questions before booking a motorbike.",
-  "Bagaimana cara melakukan booking?": "How do I make a booking?",
-  "Pilih motor yang kamu inginkan, tentukan tanggal rental, kemudian lanjutkan proses booking. Tim kami akan membantu mengonfirmasi ketersediaan motor dan detail pemesanan.":
-    "Choose the motorbike you want, select your rental dates, then continue with the booking. Our team will help confirm availability and booking details.",
-  "Apakah saya bisa memilih motor tertentu?": "Can I choose a specific motorbike?",
-  "Kamu dapat memilih motor berdasarkan unit yang tersedia pada tanggal rental yang dipilih. Ketersediaan setiap motor dapat berubah, sehingga sebaiknya lakukan booking terlebih dahulu.":
-    "You can choose from the motorbikes available for your selected rental dates. Availability may change, so we recommend booking in advance.",
-  "Bagaimana cara pembayaran rental?": "How do I pay for the rental?",
-  "Metode dan detail pembayaran akan ditampilkan pada proses pemesanan. Setelah melakukan booking, ikuti instruksi pembayaran yang diberikan untuk menyelesaikan reservasi.":
-    "Payment methods and details will be shown during checkout. After booking, follow the provided payment instructions to complete your reservation.",
-  "Apakah saya bisa membatalkan booking?": "Can I cancel my booking?",
-  "Ketentuan pembatalan dapat berbeda berdasarkan status dan waktu pemesanan. Detail mengenai pembatalan akan diinformasikan pada proses booking.":
-    "Cancellation terms may vary depending on your booking status and timing. Cancellation details will be provided during the booking process.",
-  "Apakah motor bisa diantar ke lokasi saya?": "Can the motorbike be delivered to my location?",
-  "Layanan pengantaran tersedia untuk area tertentu. Ketersediaan dan biaya pengantaran dapat bergantung pada lokasi tujuan. Hubungi kami untuk mengecek area pengantaran.":
-    "Delivery is available in selected areas. Availability and fees depend on your destination. Contact us to check delivery coverage.",
-  "Apakah saya bisa memperpanjang masa rental?": "Can I extend my rental?",
-  "Perpanjangan rental dapat dilakukan selama motor masih tersedia. Sebaiknya hubungi tim kami sebelum masa rental berakhir agar ketersediaannya dapat dikonfirmasi.":
-    "You can extend your rental if the motorbike is still available. Contact our team before your rental ends so we can confirm availability.",
-  "Bagaimana jika saya ingin mengganti tanggal booking?": "Can I change my booking dates?",
-  "Perubahan tanggal dapat diajukan dengan menghubungi tim kami. Perubahan akan disesuaikan dengan ketersediaan motor pada tanggal yang baru.":
-    "Contact our team to request a date change. Changes are subject to motorbike availability on the new dates.",
-  "Bagaimana jika motor mengalami kendala saat digunakan?": "What if I have a problem with the motorbike?",
-  "Segera hubungi tim kami melalui kontak yang tersedia apabila mengalami kendala selama masa rental. Kami akan membantu memberikan arahan sesuai kondisi yang terjadi.":
-    "Contact our team using the details provided if you encounter an issue during your rental. We will guide you based on the situation.",
-  "Masih punya pertanyaan?": "Still have questions?",
-  "Hubungi kami dan kami akan membantu menjawab pertanyaanmu.":
-    "Get in touch and we'll be happy to answer your questions.",
-  "Chat via WhatsApp": "Chat on WhatsApp",
-  "Detail Pemesanan": "Booking Details",
-  "Lengkapi data pemesanan untuk melanjutkan booking motor.":
-    "Enter your details to continue with your motorbike booking.",
-  "Kembali ke detail motor": "Back to motorbike details",
+  "Lokasi Sewa Motor Canggu": "Sewa Motor Canggu Location",
+  "Menjangkau Canggu hingga Area Sekitar Bali":
+    "Covering Canggu and Surrounding Areas of Bali",
+  "Layanan Sewa Motor Canggu berpusat di kawasan Canggu dan mencakup berbagai area populer seperti Berawa, Batu Bolong, Pererenan, Echo Beach, hingga Umalas. Kamu dapat mengambil motor langsung di lokasi kami atau memanfaatkan layanan pengantaran ke penginapan dan vila.":
+    "Sewa Motor Canggu is based in the Canggu area and covers popular spots including Berawa, Batu Bolong, Pererenan, Echo Beach, and Umalas. You can pick up your motorbike directly at our location or request delivery to your hotel or villa.",
+  "Selain area utama Canggu, kami juga melayani penyewaan dan pengantaran motor untuk wilayah sekitar seperti Seminyak, Kerobokan, Kuta, Denpasar, hingga Tanah Lot. Ketersediaan dan jadwal pengantaran dapat disesuaikan dengan rencana perjalananmu.":
+    "Beyond central Canggu, we also serve rentals and motorbike delivery to nearby areas such as Seminyak, Kerobokan, Kuta, Denpasar, and Tanah Lot. Delivery availability and timing can be arranged to match your travel plans.",
+  "Jika lokasimu berada di luar area tersebut, silakan hubungi tim kami melalui WhatsApp terlebih dahulu agar kami dapat membantu mengecek ketersediaan layanan pengantaran.":
+    "If your location is outside these areas, please contact our team on WhatsApp in advance so we can check delivery availability for you.",
+  "Cek Ketersediaan Area via WhatsApp": "Check Area Availability on WhatsApp",
+
+  // Reviews
+  "Ulasan Pelanggan": "Customer Reviews",
+  "Review Pelanggan": "Customer Reviews",
+  "Apa Kata Pelanggan Kami?": "What Do Our Customers Say?",
+  "Pengalaman pelanggan setelah menggunakan layanan sewa motor kami.":
+    "Customer experiences after using our motorbike rental service.",
+  "Belum ada ulasan pelanggan.": "No customer reviews yet.",
+
+  // FAQ
+  "Pertanyaan yang Sering Ditanyakan": "Frequently Asked Questions",
+  "Temukan jawaban untuk pertanyaan seputar sewa motor di Canggu.":
+    "Find answers to common questions about motorbike rental in Canggu.",
+  "Belum ada FAQ yang tersedia.": "No FAQs available yet.",
+
+  // Booking Page (/booking/[slug])
   "Kembali ke daftar motor": "Back to motorbike list",
-  "Harga rental": "Rental price",
-  "Data Pemesan": "Renter Details",
-  "Masukkan data yang dapat dihubungi.": "Enter your contact details.",
-  "Nama Lengkap": "Full Name",
-  "Masukkan nama lengkap": "Enter your full name",
-  "Nomor WhatsApp": "WhatsApp Number",
-  "Contoh: 081234567890": "Example: 081234567890",
-  "Tanggal Rental": "Rental Dates",
-  "Tanggal Mulai": "Start Date",
-  "Tanggal Selesai": "End Date",
-  "Ringkasan Pemesanan": "Booking Summary",
-  Motor: "Motorbike",
-  "Harga / hari": "Price / day",
-  Durasi: "Duration",
-  "Estimasi Total": "Estimated Total",
-  "Konfirmasi via WhatsApp": "Confirm via WhatsApp",
-  "Setelah menekan tombol, kamu akan diarahkan ke WhatsApp untuk konfirmasi ketersediaan motor.":
-    "After clicking the button, you will be redirected to WhatsApp to confirm motorbike availability.",
-  "Pilih tanggal terlebih dahulu": "Select your dates first",
-  "Tanggal selesai harus setelah tanggal mulai": "End date must be after the start date",
-  "Silakan pilih tanggal rental yang valid.": "Please select valid rental dates.",
-  "Halo, saya ingin melakukan booking rental motor.":
-    "Hello, I would like to book a rental motorbike.",
-  "Nama:": "Name:",
-  "No. WhatsApp:": "WhatsApp number:",
-  "Tanggal mulai:": "Start date:",
-  "Tanggal selesai:": "End date:",
-  "Durasi:": "Duration:",
-  "Harga per hari:": "Price per day:",
-  "Estimasi total:": "Estimated total:",
-  "Mohon konfirmasi ketersediaan motor. Terima kasih.":
-    "Please confirm motorbike availability. Thank you.",
-  "Harga per hari": "Price per day",
-  "Proses booking cepat dan mudah": "Quick and easy booking",
-  "Tentang Honda Scoopy": "About Honda Scoopy",
-  "Tentang Honda Vario 125": "About Honda Vario 125",
-  "Tentang Honda Vario 160": "About Honda Vario 160",
-  "Tentang Yamaha NMAX": "About Yamaha NMAX",
-  "Area Rental": "Rental Area",
-  "Melayani rental motor di Denpasar dan area sekitarnya, sesuai dengan ketentuan layanan.":
-    "Motorbike rentals are available in Denpasar and surrounding areas, subject to service terms.",
-  "Lihat area layanan": "View service areas",
-  Fasilitas: "What's Included",
-  "Yang kamu dapatkan": "What you get",
-  Persyaratan: "Requirements",
-  "Yang perlu disiapkan": "What to prepare",
+  "Motor dipilih": "Selected motorbike",
+  "Harga rental mulai dari": "Rental price starting from",
+  "Harga akhir akan dikonfirmasi melalui WhatsApp sesuai kebutuhan rental.":
+    "Final price will be confirmed via WhatsApp according to your rental needs.",
+  "Informasi penyewaan motor": "Motorbike rental information",
+  Fasilitas: "Facilities",
+  Syarat: "Requirements",
+  "Fasilitas yang didapat": "What's Included",
+  "Perlengkapan yang disediakan selama penyewaan motor.":
+    "Equipment provided during your motorbike rental.",
   "2 Helm": "2 Helmets",
   "Jas hujan": "Raincoat",
   STNK: "Vehicle registration (STNK)",
-  "Motor dalam kondisi terawat": "Well-maintained motorbike",
-  "KTP atau identitas yang berlaku": "Valid ID card or identification",
+  "Motor terawat": "Well-maintained motorbike",
+  "Persyaratan penyewaan": "Rental Requirements",
+  "Dokumen dan informasi yang perlu disiapkan sebelum menyewa motor.":
+    "Documents and information needed before renting a motorbike.",
+  "KTP atau identitas valid": "Valid ID card or passport",
   "SIM C aktif": "Valid motorcycle license",
   "Nomor WhatsApp aktif": "Active WhatsApp number",
-  "Mengikuti ketentuan rental": "Agree to the rental terms",
-  "Tertarik menggunakan Honda Scoopy?": "Interested in renting a Honda Scoopy?",
-  "Tertarik menggunakan Honda Vario 125?": "Interested in renting a Honda Vario 125?",
-  "Tertarik menggunakan Honda Vario 160?": "Interested in renting a Honda Vario 160?",
-  "Tertarik menggunakan Yamaha NMAX?": "Interested in renting a Yamaha NMAX?",
-  "Tentukan tanggal rental dan lakukan booking dengan mudah.":
-    "Choose your rental dates and book with ease.",
-  "Booking Motor": "Book This Motorbike",
-  "Honda Scoopy merupakan motor matic yang nyaman dan praktis untuk digunakan menjelajahi Denpasar dan berbagai area di Bali.":
-    "The Honda Scoopy is a comfortable, practical automatic motorbike for exploring Denpasar and destinations across Bali.",
-  "Honda Vario 125 menawarkan kenyamanan untuk perjalanan di dalam maupun sekitar Denpasar.":
-    "The Honda Vario 125 offers a comfortable ride in and around Denpasar.",
-  "Honda Vario 160 merupakan motor matic dengan performa yang cocok untuk perjalanan di Denpasar dan berbagai area di Bali.":
-    "The Honda Vario 160 is an automatic motorbike with performance suited to trips around Denpasar and Bali.",
-  "Yamaha NMAX cocok untuk kamu yang membutuhkan motor dengan posisi berkendara yang nyaman untuk perjalanan lebih jauh di Bali.":
-    "The Yamaha NMAX is ideal if you want a comfortable riding position for longer trips around Bali.",
-  "Motor ini dapat digunakan untuk kebutuhan perjalanan di Denpasar dan area sekitarnya. Pastikan membaca ketentuan rental sebelum melakukan pemesanan.":
-    "This motorbike is suitable for trips around Denpasar and nearby areas. Please review the rental terms before booking.",
-  "Rental Motor Denpasar | Sewa Motor di Bali": "Denpasar Motorbike Rental | Rent a Motorbike in Bali",
-  "Booking Honda Scoopy | Rental Motor Denpasar": "Book Honda Scoopy | Denpasar Motorbike Rental",
-  "Booking Honda Vario 125 | Rental Motor Denpasar": "Book Honda Vario 125 | Denpasar Motorbike Rental",
-  "Booking Honda Vario 160 | Rental Motor Denpasar": "Book Honda Vario 160 | Denpasar Motorbike Rental",
-  "Booking Yamaha NMAX | Rental Motor Denpasar": "Book Yamaha NMAX | Denpasar Motorbike Rental",
-  "Honda Scoopy | Rental Motor Denpasar": "Honda Scoopy | Denpasar Motorbike Rental",
-  "Honda Vario 125 | Rental Motor Denpasar": "Honda Vario 125 | Denpasar Motorbike Rental",
-  "Honda Vario 160 | Rental Motor Denpasar": "Honda Vario 160 | Denpasar Motorbike Rental",
-  "Yamaha NMAX | Rental Motor Denpasar": "Yamaha NMAX | Denpasar Motorbike Rental",
+  "Ketentuan penyewaan": "Rental Terms",
+  "Hal-hal yang perlu diperhatikan selama masa penyewaan.":
+    "Important points to keep in mind during your rental period.",
+  "Motor wajib digunakan sesuai peraturan lalu lintas yang berlaku.":
+    "The motorbike must be ridden in compliance with local traffic regulations.",
+  "Penyewa bertanggung jawab menjaga kondisi motor selama masa penyewaan.":
+    "The renter is responsible for maintaining the condition of the motorbike during the rental period.",
+  "Tanggal rental, durasi, dan harga akan dikonfirmasi melalui WhatsApp.":
+    "Rental dates, duration, and total price will be confirmed via WhatsApp.",
+  "Kerusakan atau kehilangan mengikuti kesepakatan penyewaan dengan pihak rental.":
+    "Any damage or loss follows the rental agreement with the provider.",
+  "Form pemesanan": "Booking form",
+  "Lengkapi Data Pemesan": "Complete Your Booking Details",
+  "Isi nama dan email aktif. Tim rental akan membantu melanjutkan proses pemesanan melalui WhatsApp.":
+    "Enter your name and active email address. Our team will assist you in completing your booking via WhatsApp.",
+  "Nama lengkap": "Full name",
+  "Masukkan nama lengkap": "Enter your full name",
+  "Alamat email": "Email address",
+  "contoh@email.com": "example@email.com",
+  "Pastikan email yang dimasukkan masih aktif.":
+    "Make sure the email address you enter is active.",
+  "Saya menyetujui pengiriman nama dan alamat email saya kepada pihak rental untuk keperluan pemesanan dan tindak lanjut booking.":
+    "I agree to share my name and email address with the rental provider for booking processing and follow-up.",
+  "Konfirmasi via WhatsApp": "Confirm via WhatsApp",
+  "Data booking akan dicatat terlebih dahulu sebelum kamu melanjutkan percakapan di WhatsApp.":
+    "Your booking details will be recorded first before you continue the conversation on WhatsApp.",
+
+  // Cookie Banner
+  "Penggunaan Cookies": "Cookie Preferences",
+  "Pengaturan cookie": "Cookie settings",
+  "Website Sewa Motor Canggu menggunakan cookies untuk menyimpan preferensi bahasa dan meningkatkan kenyamanan pengalaman browsing kamu.":
+    "Sewa Motor Canggu uses cookies to save your language preference and improve your browsing experience.",
+  "Terima Semua": "Accept All",
+  "Hanya Esensial": "Essential Only",
+
+  // Meta Titles & Descriptions
+  "Sewa Motor Canggu | Sewa Motor di Bali":
+    "Canggu Motorbike Rental | Rent a Motorbike in Bali",
+  "Sewa motor Canggu untuk kebutuhan perjalanan di Bali. Temukan berbagai pilihan motor terawat dengan harga transparan dan proses booking yang mudah.":
+    "Motorbike rental in Canggu for your trip in Bali. Find well-maintained motorbikes with transparent prices and easy booking.",
 };
 
-const reverseTranslations = Object.fromEntries(
-  Object.entries(translations).map(([indonesian, english]) => [english, indonesian]),
-);
+// Simpan teks asli (Bahasa Indonesia) agar perpindahan ID <-> EN 100% akurat tanpa tabrakan
+const originalTextMap = new WeakMap<Node, string>();
+const originalAttrMap = new WeakMap<Element, Record<string, string>>();
+let originalTitle: string | null = null;
+let originalMetaDescription: string | null = null;
 
-export function translateText(value: string, language: "id" | "en") {
-  const translationsForLanguage = language === "en" ? translations : reverseTranslations;
-  const trimmedValue = value.trim();
-  const copyright = trimmedValue.match(
-    /^© (\d{4}) (?:Rental Motor Denpasar\. Hak cipta dilindungi\.|Denpasar Motorbike Rental\. All rights reserved\.)$/,
+function preserveWhitespace(original: string, translated: string): string {
+  const match = original.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if (!match) return translated;
+  return `${match[1]}${translated}${match[3]}`;
+}
+
+export function translateToEnglish(originalValue: string): string {
+  const normalized = originalValue.trim().replace(/\s+/g, " ");
+  if (!normalized) return originalValue;
+
+  // Exact dictionary match
+  if (translations[normalized]) {
+    return preserveWhitespace(originalValue, translations[normalized]);
+  }
+
+  // Copyright pattern
+  const copyright = normalized.match(
+    /^© (\d{4}) Sewa Motor Canggu\. Hak cipta dilindungi\.$/,
   );
-
   if (copyright) {
-    const localizedCopyright = language === "en"
-      ? `© ${copyright[1]} Denpasar Motorbike Rental. All rights reserved.`
-      : `© ${copyright[1]} Rental Motor Denpasar. Hak cipta dilindungi.`;
-    const leadingWhitespace = value.slice(0, value.indexOf(trimmedValue));
-    const trailingWhitespace = value.slice(value.indexOf(trimmedValue) + trimmedValue.length);
-    return `${leadingWhitespace}${localizedCopyright}${trailingWhitespace}`;
+    return preserveWhitespace(
+      originalValue,
+      `© ${copyright[1]} Canggu Motorbike Rental. All rights reserved.`,
+    );
   }
 
-  const translatedValue = translationsForLanguage[trimmedValue];
-
-  if (translatedValue) {
-    const leadingWhitespace = value.slice(0, value.indexOf(trimmedValue));
-    const trailingWhitespace = value.slice(value.indexOf(trimmedValue) + trimmedValue.length);
-    return `${leadingWhitespace}${translatedValue}${trailingWhitespace}`;
+  // Capacity patterns: "2 Penumpang", "2 orang", "2 Orang"
+  const passengers = normalized.match(/^(\d+)\s+(?:Penumpang|penumpang)$/);
+  if (passengers) {
+    const count = Number(passengers[1]);
+    return preserveWhitespace(
+      originalValue,
+      `${count} ${count === 1 ? "Passenger" : "Passengers"}`,
+    );
   }
 
-  const duration = language === "en"
-    ? trimmedValue.match(/^(\d+) hari$/)
-    : trimmedValue.match(/^(\d+) days?$/);
+  const people = normalized.match(/^(\d+)\s+(?:orang|Orang)$/);
+  if (people) {
+    const count = Number(people[1]);
+    return preserveWhitespace(
+      originalValue,
+      `${count} ${count === 1 ? "person" : "people"}`,
+    );
+  }
 
+  // Duration pattern: "3 hari"
+  const duration = normalized.match(/^(\d+)\s+hari$/);
   if (duration) {
-    const unit = language === "en"
-      ? Number(duration[1]) === 1 ? "day" : "days"
-      : "hari";
-    return `${value.slice(0, value.indexOf(trimmedValue))}${duration[1]} ${unit}${value.slice(value.indexOf(trimmedValue) + trimmedValue.length)}`;
+    const count = Number(duration[1]);
+    return preserveWhitespace(
+      originalValue,
+      `${count} ${count === 1 ? "day" : "days"}`,
+    );
   }
 
-  return value;
+  // Dynamic booking page title: "Booking <Motor> | Sewa Motor Canggu"
+  const bookingTitle = normalized.match(/^Booking (.+) \| Sewa Motor Canggu$/);
+  if (bookingTitle) {
+    return preserveWhitespace(
+      originalValue,
+      `Book ${bookingTitle[1]} | Canggu Motorbike Rental`,
+    );
+  }
+
+  // Dynamic booking meta description: "Booking <Motor> untuk sewa motor di Canggu Bali."
+  const bookingDesc = normalized.match(
+    /^Booking (.+) untuk sewa motor di Canggu Bali\.$/,
+  );
+  if (bookingDesc) {
+    return preserveWhitespace(
+      originalValue,
+      `Book ${bookingDesc[1]} for motorbike rental in Canggu, Bali.`,
+    );
+  }
+
+  // Dynamic motor alt text: "<Motor> sewa motor Canggu"
+  const motorAlt = normalized.match(/^(.+) sewa motor Canggu$/);
+  if (motorAlt) {
+    return preserveWhitespace(
+      originalValue,
+      `${motorAlt[1]} motorbike rental in Canggu`,
+    );
+  }
+
+  // Dynamic profile image alt: "Foto profil <Name>"
+  const profileAlt = normalized.match(/^Foto profil (.+)$/);
+  if (profileAlt) {
+    return preserveWhitespace(originalValue, `Profile photo of ${profileAlt[1]}`);
+  }
+
+  return originalValue;
 }
 
 export function applyLanguage(language: "id" | "en") {
   document.documentElement.lang = language;
-  document.title = translateText(document.title, language);
+
+  if (originalTitle === null) {
+    originalTitle = document.title;
+  }
+  document.title =
+    language === "en" ? translateToEnglish(originalTitle) : originalTitle;
+
+  // Terapkan elemen dinamis dari database yang memiliki data-lang-id / data-lang-en
+  document.querySelectorAll<HTMLElement>("[data-lang-id]").forEach((element) => {
+    const idText = element.dataset.langId ?? "";
+    const enText = element.dataset.langEn || idText;
+    element.textContent = language === "en" ? enText : idText;
+  });
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let currentNode = walker.nextNode();
@@ -266,28 +339,60 @@ export function applyLanguage(language: "id" | "en") {
   while (currentNode) {
     const parent = currentNode.parentElement;
 
-    if (parent && !parent.closest("script, style, noscript, [data-language-switcher]")) {
-      currentNode.nodeValue = translateText(currentNode.nodeValue ?? "", language);
+    if (
+      parent &&
+      !parent.closest("script, style, noscript, [data-language-switcher], [data-lang-id]")
+    ) {
+      if (!originalTextMap.has(currentNode)) {
+        originalTextMap.set(currentNode, currentNode.nodeValue ?? "");
+      }
+
+      const baseText = originalTextMap.get(currentNode) ?? "";
+      currentNode.nodeValue =
+        language === "en" ? translateToEnglish(baseText) : baseText;
     }
 
     currentNode = walker.nextNode();
   }
 
-  document.querySelectorAll<HTMLElement>("[placeholder], [aria-label], [title], [alt]").forEach((element) => {
-    if (element.closest("[data-language-switcher]")) return;
+  document
+    .querySelectorAll<HTMLElement>("[placeholder], [aria-label], [title], [alt]")
+    .forEach((element) => {
+      if (element.closest("[data-language-switcher]")) return;
 
-    for (const attribute of ["placeholder", "aria-label", "title", "alt"]) {
-      const value = element.getAttribute(attribute);
-
-      if (value) {
-        element.setAttribute(attribute, translateText(value, language));
+      let storedAttrs = originalAttrMap.get(element);
+      if (!storedAttrs) {
+        storedAttrs = {};
+        originalAttrMap.set(element, storedAttrs);
       }
-    }
-  });
 
-  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+      for (const attribute of ["placeholder", "aria-label", "title", "alt"]) {
+        const currentValue = element.getAttribute(attribute);
+        if (currentValue !== null) {
+          if (!(attribute in storedAttrs)) {
+            storedAttrs[attribute] = currentValue;
+          }
+
+          const baseValue = storedAttrs[attribute];
+          element.setAttribute(
+            attribute,
+            language === "en" ? translateToEnglish(baseValue) : baseValue,
+          );
+        }
+      }
+    });
+
+  const description = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]',
+  );
 
   if (description?.content) {
-    description.content = translateText(description.content, language);
+    if (originalMetaDescription === null) {
+      originalMetaDescription = description.content;
+    }
+    description.content =
+      language === "en"
+        ? translateToEnglish(originalMetaDescription)
+        : originalMetaDescription;
   }
 }

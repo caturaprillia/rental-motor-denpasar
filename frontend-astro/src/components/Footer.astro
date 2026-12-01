@@ -1,10 +1,10 @@
 ---
-import { Bike, MapPin, Phone, Mail, Instagram } from "lucide-astro";
+import { MapPin, Phone } from "lucide-astro";
 ---
 
-<footer class="bg-blue-900 text-white">
+<footer class="bg-orange-950 text-white">
   <div class="mx-auto max-w-7xl px-5 py-14 lg:px-8">
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-10 md:grid-cols-3">
 
       <!-- Brand -->
       <div class="lg:col-span-1">
@@ -13,22 +13,22 @@ import { Bike, MapPin, Phone, Mail, Instagram } from "lucide-astro";
     src="/logo/logo.png"
     width="40"
     height="40"
-    alt="Rental Motor Denpasar"
+    alt="Sewa Motor Canggu"
     class="h-10 w-10 object-contain"
   />
 
           <div>
             <span class="block text-lg font-bold">
-              Rental Motor
+              Sewa Motor
             </span>
-            <span class="block text-xs text-gray-400">
-              Denpasar
+            <span class="block text-xs text-orange-200/70">
+              Canggu
             </span>
           </div>
         </a>
 
-        <p class="mt-5 max-w-sm text-sm leading-6 text-gray-400">
-          Rental motor di Denpasar untuk membantu perjalananmu menjelajahi
+        <p class="mt-5 max-w-sm text-sm leading-6 text-orange-100/75">
+          Sewa motor di Canggu untuk membantu perjalananmu menjelajahi
           Bali dengan lebih mudah dan nyaman.
         </p>
       </div>
@@ -39,10 +39,10 @@ import { Bike, MapPin, Phone, Mail, Instagram } from "lucide-astro";
           Navigasi
         </h2>
 
-        <ul class="mt-5 space-y-3 text-sm text-gray-400">
+        <ul class="mt-5 space-y-3 text-sm text-orange-100/75">
           <li>
             <a href="/" class="transition hover:text-white">
-              Home
+              Beranda
             </a>
           </li>
 
@@ -53,14 +53,20 @@ import { Bike, MapPin, Phone, Mail, Instagram } from "lucide-astro";
           </li>
 
           <li>
-            <a href="/#harga" class="transition hover:text-white">
-              Harga Rental
+            <a href="/#cara-sewa" class="transition hover:text-white">
+              Cara Sewa
             </a>
           </li>
 
           <li>
-            <a href="/#cara-sewa" class="transition hover:text-white">
-              Cara Sewa
+            <a href="/#area-layanan" class="transition hover:text-white">
+              Area Layanan
+            </a>
+          </li>
+
+          <li>
+            <a href="/#ulasan" class="transition hover:text-white">
+              Ulasan
             </a>
           </li>
 
@@ -78,84 +84,54 @@ import { Bike, MapPin, Phone, Mail, Instagram } from "lucide-astro";
           Hubungi Kami
         </h2>
 
-        <ul class="mt-5 space-y-4 text-sm text-gray-400">
+        <ul class="mt-5 space-y-4 text-sm text-orange-100/75">
 
           <li class="flex gap-3">
-            <MapPin size={18} class="mt-0.5 shrink-0" />
+            <MapPin size={18} class="mt-0.5 shrink-0 text-orange-400" />
 
             <span>
-              Denpasar, Bali, Indonesia
+              Canggu, Bali, Indonesia
             </span>
           </li>
 
           <li class="flex gap-3">
-            <Phone size={18} class="mt-0.5 shrink-0" />
+            <Phone size={18} class="mt-0.5 shrink-0 text-orange-400" />
 
             <a
-              href="https://wa.me/6281234567890"
+              href="https://wa.me/6285161346696"
               target="_blank"
               rel="noopener noreferrer"
               class="transition hover:text-white"
             >
-              WhatsApp
-            </a>
-          </li>
-
-          <li class="flex gap-3">
-            <Mail size={18} class="mt-0.5 shrink-0" />
-
-            <a
-              href="mailto:hello@rentalmotordenpasar.com"
-              class="transition hover:text-white"
-            >
-              hello@rentalmotordenpasar.com
+              +62 851-6134-6696
             </a>
           </li>
         </ul>
-      </div>
-
-      <!-- Social -->
-      <div>
-        <h2 class="text-sm font-semibold uppercase tracking-wider">
-          Ikuti Kami
-        </h2>
-
-        <p class="mt-5 text-sm leading-6 text-gray-400">
-          Dapatkan informasi terbaru mengenai motor dan layanan rental kami.
-        </p>
-
-        <a
-          href="#"
-          class="mt-5 inline-flex items-center gap-2 text-sm text-gray-300 transition hover:text-white"
-        >
-          <Instagram size={18} />
-          Instagram
-        </a>
       </div>
     </div>
 
     <!-- Bottom -->
     <div
-      class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between"
+      class="mt-12 flex flex-col gap-4 border-t border-orange-800/50 pt-6 text-sm text-orange-200/60 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>
-        © {new Date().getFullYear()} Rental Motor Denpasar. Hak cipta dilindungi.
+        © {new Date().getFullYear()} Sewa Motor Canggu. Hak cipta dilindungi.
       </p>
 
       <div class="flex gap-5">
         <a href="/privacy-policy" class="transition hover:text-white">
-          Privacy Policy
+          Kebijakan Privasi
         </a>
 
         <a href="/terms" class="transition hover:text-white">
-          Terms
+          Ketentuan
         </a>
       </div>
     </div>
   </div>
 
   <a
-    href="https://wa.me/6281234567890"
+    href="https://wa.me/6285161346696"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat melalui WhatsApp"

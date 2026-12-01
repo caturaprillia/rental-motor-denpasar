@@ -188,7 +188,7 @@
                                 </p>
 
                                 <p class="mt-1 text-xs text-gray-400">
-                                    {{ $booking->created_at->format('d M Y H:i') }}
+                                    {{ $booking->created_at?->format('d M Y H:i') ?? '-' }}
                                 </p>
 
                             </td>
@@ -198,11 +198,11 @@
                             <td class="px-6 py-4">
 
                                 <p class="font-medium text-gray-900">
-                                    {{ $booking->customer->name }}
+                                    {{ $booking->customer?->name ?? '-' }}
                                 </p>
 
                                 <p class="mt-1 text-xs text-gray-500">
-                                    {{ $booking->customer->phone }}
+                                    {{ $booking->customer?->phone ?: ($booking->customer?->email ?? '-') }}
                                 </p>
 
                             </td>
@@ -212,14 +212,14 @@
                             <td class="px-6 py-4">
 
                                 <p class="font-medium text-gray-900">
-                                    {{ $booking->motor->brand }}
-                                    {{ $booking->motor->name }}
+                                    {{ $booking->motor?->brand }}
+                                    {{ $booking->motor?->name ?? '-' }}
                                 </p>
 
                                 <p class="mt-1 text-xs text-gray-500">
-                                    {{ $booking->motor->cc }}cc
+                                    {{ $booking->motor?->cc }}cc
                                     ·
-                                    {{ $booking->motor->transmission }}
+                                    {{ $booking->motor?->transmission }}
                                 </p>
 
                             </td>
@@ -228,13 +228,19 @@
                             {{-- Tanggal --}}
                             <td class="px-6 py-4">
 
-                                <p class="text-gray-700">
-                                    {{ $booking->start_date->format('d M Y') }}
-                                </p>
+                                @if ($booking->start_date && $booking->end_date)
+                                    <p class="text-gray-700">
+                                        {{ $booking->start_date->format('d M Y') }}
+                                    </p>
 
-                                <p class="mt-1 text-xs text-gray-400">
-                                    s/d {{ $booking->end_date->format('d M Y') }}
-                                </p>
+                                    <p class="mt-1 text-xs text-gray-400">
+                                        s/d {{ $booking->end_date->format('d M Y') }}
+                                    </p>
+                                @else
+                                    <p class="text-xs text-gray-400">
+                                        Belum ditentukan
+                                    </p>
+                                @endif
 
                             </td>
 
@@ -243,11 +249,11 @@
                             <td class="px-6 py-4">
 
                                 <p class="font-semibold text-gray-900">
-                                    Rp{{ number_format($booking->total_price, 0, ',', '.') }}
+                                    {{ $booking->total_price !== null ? 'Rp' . number_format($booking->total_price, 0, ',', '.') : '-' }}
                                 </p>
 
                                 <p class="mt-1 text-xs text-gray-400">
-                                    {{ $booking->duration }} hari
+                                    {{ $booking->duration !== null ? $booking->duration . ' hari' : '-' }}
                                 </p>
 
                             </td>
@@ -288,12 +294,21 @@
                             {{-- Aksi --}}
                             <td class="px-6 py-4">
 
-                                <a
-                                    href="{{ route('admin.bookings.show', $booking) }}"
-                                    class="inline-flex rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
-                                >
-                                    Detail
-                                </a>
+                                <div class="flex items-center gap-2">
+                                    <a
+                                        href="{{ route('admin.bookings.show', $booking) }}"
+                                        class="inline-flex rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+                                    >
+                                        Detail
+                                    </a>
+
+                                    <a
+                                        href="{{ route('admin.bookings.edit', $booking) }}"
+                                        class="inline-flex rounded-lg bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-600 transition hover:bg-orange-100"
+                                    >
+                                        Edit
+                                    </a>
+                                </div>
 
                             </td>
 

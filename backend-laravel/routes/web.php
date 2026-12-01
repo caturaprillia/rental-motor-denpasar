@@ -20,6 +20,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/bookings/{booking}', [BookingController::class, 'show'])
         ->name('bookings.show');
 
+    Route::get('/bookings/{booking}/edit', [BookingController::class, 'edit'])
+        ->name('bookings.edit');
+
+    Route::put('/bookings/{booking}', [BookingController::class, 'update'])
+        ->name('bookings.update');
+
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])
         ->name('bookings.status');
 

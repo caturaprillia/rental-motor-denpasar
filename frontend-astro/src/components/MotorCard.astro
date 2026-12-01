@@ -30,11 +30,11 @@ const imageUrl = getMotorImageUrl(image);
   class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
 >
   <!-- Motor Image -->
-  <div class="relative aspect-[4/3] overflow-hidden bg-blue-50">
+  <div class="relative aspect-[4/3] overflow-hidden bg-orange-50">
     {imageUrl ? (
       <img
         src={imageUrl}
-        alt={`${brand} ${name} rental motor Denpasar`}
+        alt={`${brand} ${name} sewa motor Canggu`}
         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         loading="lazy"
       />
@@ -44,7 +44,7 @@ const imageUrl = getMotorImageUrl(image);
           <Bike
             size={64}
             strokeWidth={1.4}
-            class="text-blue-600"
+            class="text-orange-500"
           />
         </div>
       </div>
@@ -52,7 +52,7 @@ const imageUrl = getMotorImageUrl(image);
 
     <!-- Brand Badge -->
     <div
-      class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm backdrop-blur-sm"
+      class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-orange-700 shadow-sm backdrop-blur-sm"
     >
       {brand}
     </div>
@@ -68,12 +68,12 @@ const imageUrl = getMotorImageUrl(image);
     <!-- Motor Specifications -->
     <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500">
       <span class="inline-flex items-center gap-1.5">
-        <Settings2 size={15} class="text-blue-600" />
+        <Settings2 size={15} class="text-orange-500" />
         {transmission}
       </span>
 
       <span class="inline-flex items-center gap-1.5">
-        <Users size={15} class="text-blue-600" />
+        <Users size={15} class="text-orange-500" />
         {capacity} Penumpang
       </span>
     </div>

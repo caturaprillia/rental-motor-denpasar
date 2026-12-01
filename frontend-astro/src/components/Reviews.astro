@@ -13,15 +13,24 @@ try {
 } catch (error) {
     console.error("Gagal mengambil data review:", error);
 }
+
+// Pastikan setiap track memiliki minimal 6 item agar loop mulus tanpa celah di layar lebar
+const trackItems =
+    reviews.length > 0
+        ? Array.from(
+              { length: Math.max(1, Math.ceil(6 / reviews.length)) },
+              () => reviews,
+          ).flat()
+        : [];
 ---
 
-<section class="bg-gray-50 py-20">
+<section id="ulasan" class="overflow-hidden bg-gray-50 py-20">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
         <!-- Heading -->
         <div class="mx-auto max-w-2xl text-center">
             <p class="text-sm font-semibold uppercase tracking-wider text-orange-500">
-                Review Pelanggan
+                Ulasan Pelanggan
             </p>
 
             <h2 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
@@ -29,77 +38,168 @@ try {
             </h2>
 
             <p class="mt-4 text-gray-600">
-                Pengalaman pelanggan setelah menggunakan layanan rental motor kami.
+                Pengalaman pelanggan setelah menggunakan layanan sewa motor kami.
             </p>
         </div>
 
-        <!-- Reviews -->
-        {reviews.length > 0 ? (
-            <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    </div>
 
-                {reviews.map((review) => (
-                    <article
-                        class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
-                    >
+    <!-- Reviews Infinite Loop -->
+    {reviews.length > 0 ? (
+        <div class="relative mt-12">
+            <!-- Edge fade gradients -->
+            <div
+                class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-gray-50 to-transparent sm:w-24"
+                aria-hidden="true"
+            ></div>
+            <div
+                class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-gray-50 to-transparent sm:w-24"
+                aria-hidden="true"
+            ></div>
 
-                        <!-- Profile -->
-                        <div class="flex items-center gap-4">
-
-                            {review.profile_image ? (
-                                <img
-                                    src={review.profile_image}
-                                    alt={`Foto profil ${review.name}`}
-                                    class="h-12 w-12 rounded-full object-cover"
-                                    loading="lazy"
-                                />
-                            ) : (
-                                <div
-                                    class="flex h-12 w-12 items-center justify-center
-                                           rounded-full bg-blue-100 font-semibold
-                                           text-blue-600"
-                                >
-                                    {review.name.charAt(0).toUpperCase()}
-                                </div>
-                            )}
-
+            <div class="reviews-marquee flex w-max">
+                <!-- Track 1 -->
+                <div class="flex shrink-0 gap-6 pr-6">
+                    {trackItems.map((review) => (
+                        <article
+                            class="flex w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:w-[360px]"
+                        >
                             <div>
-                                <h3 class="font-semibold text-gray-900">
-                                    {review.name}
-                                </h3>
-
-                                <div class="mt-1 flex text-sm">
-                                    {Array.from({ length: 5 }, (_, index) => (
-                                        <span
-                                            class={
-                                                index < review.rating
-                                                    ? "text-yellow-400"
-                                                    : "text-gray-300"
-                                            }
+                                <!-- Profile -->
+                                <div class="flex items-center gap-4">
+                                    {review.profile_image ? (
+                                        <img
+                                            src={review.profile_image}
+                                            alt={`Foto profil ${review.name}`}
+                                            class="h-12 w-12 rounded-full object-cover"
+                                            loading="lazy"
+                                        />
+                                    ) : (
+                                        <div
+                                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-100 font-semibold text-orange-600"
                                         >
-                                            ★
-                                        </span>
-                                    ))}
+                                            {review.name.charAt(0).toUpperCase()}
+                                        </div>
+                                    )}
+
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">
+                                            {review.name}
+                                        </h3>
+
+                                        <div class="mt-1 flex text-sm">
+                                            {Array.from({ length: 5 }, (_, index) => (
+                                                <span
+                                                    class={
+                                                        index < review.rating
+                                                            ? "text-yellow-400"
+                                                            : "text-gray-300"
+                                                    }
+                                                >
+                                                    ★
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- Comment -->
+                                <p class="mt-5 leading-7 text-gray-600">
+                                    “{review.comment}”
+                                </p>
                             </div>
+                        </article>
+                    ))}
+                </div>
 
-                        </div>
+                <!-- Track 2 (Duplicate for seamless infinity loop) -->
+                <div class="flex shrink-0 gap-6 pr-6" aria-hidden="true">
+                    {trackItems.map((review) => (
+                        <article
+                            class="flex w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:w-[360px]"
+                        >
+                            <div>
+                                <!-- Profile -->
+                                <div class="flex items-center gap-4">
+                                    {review.profile_image ? (
+                                        <img
+                                            src={review.profile_image}
+                                            alt=""
+                                            class="h-12 w-12 rounded-full object-cover"
+                                            loading="lazy"
+                                        />
+                                    ) : (
+                                        <div
+                                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-100 font-semibold text-orange-600"
+                                        >
+                                            {review.name.charAt(0).toUpperCase()}
+                                        </div>
+                                    )}
 
-                        <!-- Comment -->
-                        <p class="mt-5 leading-7 text-gray-600">
-                            “{review.comment}”
-                        </p>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">
+                                            {review.name}
+                                        </h3>
 
-                    </article>
-                ))}
+                                        <div class="mt-1 flex text-sm">
+                                            {Array.from({ length: 5 }, (_, index) => (
+                                                <span
+                                                    class={
+                                                        index < review.rating
+                                                            ? "text-yellow-400"
+                                                            : "text-gray-300"
+                                                    }
+                                                >
+                                                    ★
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
 
+                                <!-- Comment -->
+                                <p class="mt-5 leading-7 text-gray-600">
+                                    “{review.comment}”
+                                </p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
             </div>
-        ) : (
-            <div class="mt-12 rounded-2xl border border-gray-200 bg-white p-10 text-center">
+        </div>
+    ) : (
+        <div class="mx-auto mt-12 max-w-7xl px-6 lg:px-8">
+            <div class="rounded-2xl border border-gray-200 bg-white p-10 text-center">
                 <p class="text-gray-500">
-                    Belum ada review pelanggan.
+                    Belum ada ulasan pelanggan.
                 </p>
             </div>
-        )}
-
-    </div>
+        </div>
+    )}
 </section>
+
+<style>
+    .reviews-marquee {
+        animation: reviewsScroll 40s linear infinite;
+        will-change: transform;
+    }
+
+    .reviews-marquee:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes reviewsScroll {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reviews-marquee {
+            animation: none;
+        }
+    }
+</style>

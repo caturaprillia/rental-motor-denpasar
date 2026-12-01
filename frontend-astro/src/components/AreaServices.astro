@@ -1,57 +1,16 @@
 ---
-import {
-  MapPin,
-  Bike,
-  ArrowRight,
-  CheckCircle2,
-  Navigation,
-} from "lucide-astro";
-
-const mainAreas = [
-  {
-    name: "Denpasar",
-    description: "Area utama",
-  },
-  {
-    name: "Sanur",
-    description: "Kawasan pantai",
-  },
-  {
-    name: "Renon",
-    description: "Pusat kota",
-  },
-  {
-    name: "Panjer",
-    description: "Denpasar Selatan",
-  },
-  {
-    name: "Sesetan",
-    description: "Denpasar Selatan",
-  },
-  {
-    name: "Kesiman",
-    description: "Denpasar Timur",
-  },
-];
-
-const surroundingAreas = [
-  "Kuta",
-  "Legian",
-  "Seminyak",
-  "Jimbaran",
-  "Nusa Dua",
-];
+import { MapPin, ArrowRight } from "lucide-astro";
 ---
 
 <section id="area-layanan" class="relative overflow-hidden bg-gray-50 py-14 sm:py-16">
   <!-- Decorative background -->
   <div
-    class="pointer-events-none absolute -left-32 top-20 h-64 w-64 rounded-full bg-blue-100/50 blur-3xl"
+    class="pointer-events-none absolute -left-32 top-20 h-64 w-64 rounded-full bg-orange-100/60 blur-3xl"
     aria-hidden="true"
   ></div>
 
   <div
-    class="pointer-events-none absolute -right-32 bottom-20 h-72 w-72 rounded-full bg-orange-100/50 blur-3xl"
+    class="pointer-events-none absolute -right-32 bottom-20 h-72 w-72 rounded-full bg-amber-100/60 blur-3xl"
     aria-hidden="true"
   ></div>
 
@@ -60,161 +19,78 @@ const surroundingAreas = [
     <!-- Heading -->
     <div class="mx-auto max-w-2xl text-center">
       <div
-        class="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700"
+        class="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-700"
       >
         <MapPin size={16} />
         Area Layanan
       </div>
 
       <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-        Rental Motor di Denpasar
-        <span class="text-blue-600"> dan Sekitarnya</span>
+        Sewa Motor di Canggu
+        <span class="text-orange-600"> dan Sekitarnya</span>
       </h2>
-
     </div>
 
     <!-- Main Content -->
     <div class="mt-14 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
       <!-- ================= GOOGLE MAP ================= -->
-<div class="relative mx-auto w-full max-w-xl">
-    <div
-        class="overflow-hidden rounded-[2rem] border border-gray-200
-               bg-white shadow-xl"
-    >
-        <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15777.884930281793!2d115.11079788208006!3d-8.646651777955926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23f17e40d9e4b%3A0x44ddecf4cc5fa61a!2sKumtura%20Digital%20Solutions%20-%20Website%2C%20Web%20App%2C%20Mobile%20App%20and%20SEO!5e0!3m2!1sid!2sid!4v1791514177014!5m2!1sid!2sid" 
-        width="100%"
+      <div class="relative mx-auto w-full max-w-xl">
+        <div
+          class="overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl"
+        >
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15777.884930281793!2d115.11079788208006!3d-8.646651777955926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23f17e40d9e4b%3A0x44ddecf4cc5fa61a!2sKumtura%20Digital%20Solutions%20-%20Website%2C%20Web%20App%2C%20Mobile%20App%20and%20SEO!5e0!3m2!1sid!2sid!4v1791514177014!5m2!1sid!2sid"
+            width="100%"
             height="450"
             style="border:0;"
             allowfullscreen
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            title="Lokasi Rental Motor Denpasar"
-        ></iframe>
-    </div>
-</div>
-
-      <!-- ================= AREA LIST ================= -->
-      <div>
-
-        <div class="mb-7">
-
-          <p class="mt-3 leading-7 text-gray-600">
-            Pilih area tujuanmu dari daftar berikut. Untuk lokasi di luar
-            area utama, silakan hubungi kami terlebih dahulu untuk
-            memastikan ketersediaan layanan.
-          </p>
+            title="Lokasi Sewa Motor Canggu"
+          ></iframe>
         </div>
-
-        <!-- Main Areas -->
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {mainAreas.map((area, index) => (
-            <div
-              class:list={[
-                "group rounded-2xl border bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
-                index === 0
-                  ? "border-blue-200 bg-blue-50/50"
-                  : "border-gray-200",
-              ]}
-            >
-              <div class="flex items-start gap-3">
-                <div
-                  class:list={[
-                    "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
-                    index === 0
-                      ? "bg-blue-600 text-white"
-                      : "bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white",
-                  ]}
-                >
-                  <MapPin size={17} />
-                </div>
-
-                <div>
-                  <h4 class="font-semibold text-gray-900">
-                    {area.name}
-                  </h4>
-
-                  <p class="mt-0.5 text-xs text-gray-500">
-                    {area.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <!-- Surrounding Areas -->
-        <div class="mt-7">
-          <p class="mb-3 text-sm font-semibold text-gray-900">
-            Area sekitar
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            {surroundingAreas.map((area) => (
-              <span
-                class="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
-              >
-                {area}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <!-- CTA -->
-        <div
-          class="mt-8 rounded-2xl bg-blue-900 p-5 text-white sm:p-6"
-        >
-          <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-
-            <div class="flex gap-3">
-              <div
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500"
-              >
-                <CheckCircle2 size={21} />
-              </div>
-
-              <div>
-                <p class="font-semibold">
-                  Tidak menemukan lokasi kamu?
-                </p>
-
-                <p class="mt-1 text-sm text-gray-400">
-                  Hubungi kami untuk mengecek ketersediaan area.
-                </p>
-              </div>
-            </div>
-
-            <a
-              href="https://wa.me/6281234567890"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-orange-600 hover:shadow-lg"
-            >
-              Cek Area
-              <ArrowRight size={17} />
-            </a>
-
-          </div>
-        </div>
-
       </div>
+
+      <!-- ================= AREA DESCRIPTION ================= -->
+      <div class="space-y-5">
+        <h3 class="text-2xl font-bold tracking-tight text-gray-900">
+          Menjangkau Canggu hingga Area Sekitar Bali
+        </h3>
+
+        <p class="text-base leading-7 text-gray-600">
+          Layanan Sewa Motor Canggu berpusat di kawasan Canggu dan mencakup
+          berbagai area populer seperti Berawa, Batu Bolong, Pererenan, Echo
+          Beach, hingga Umalas. Kamu dapat mengambil motor langsung di lokasi
+          kami atau memanfaatkan layanan pengantaran ke penginapan dan vila.
+        </p>
+
+        <p class="text-base leading-7 text-gray-600">
+          Selain area utama Canggu, kami juga melayani penyewaan dan
+          pengantaran motor untuk wilayah sekitar seperti Seminyak, Kerobokan,
+          Kuta, Denpasar, hingga Tanah Lot. Ketersediaan dan jadwal pengantaran
+          dapat disesuaikan dengan rencana perjalananmu.
+        </p>
+
+        <p class="text-base leading-7 text-gray-600">
+          Jika lokasimu berada di luar area tersebut, silakan hubungi tim kami
+          melalui WhatsApp terlebih dahulu agar kami dapat membantu mengecek
+          ketersediaan layanan pengantaran.
+        </p>
+
+        <div class="pt-2">
+          <a
+            href="https://wa.me/6285161346696"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 hover:shadow-md"
+          >
+            Cek Ketersediaan Area via WhatsApp
+            <ArrowRight size={17} />
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
-
-  <style>
-    .map-pin {
-      transition: transform 0.3s ease;
-    }
-
-    .map-pin:hover {
-      transform: translateY(-4px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .map-pin {
-        transition: none;
-      }
-    }
-  </style>
 </section>

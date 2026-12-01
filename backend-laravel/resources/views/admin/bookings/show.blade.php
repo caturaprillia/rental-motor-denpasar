@@ -47,7 +47,7 @@
             </div>
 
 
-            <div>
+            <div class="flex flex-wrap items-center gap-3">
 
                 @if ($booking->status === 'pending')
 
@@ -74,6 +74,13 @@
                     </span>
 
                 @endif
+
+                <a
+                    href="{{ route('admin.bookings.edit', $booking) }}"
+                    class="inline-flex items-center rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-600"
+                >
+                    Edit Booking
+                </a>
 
             </div>
 
@@ -196,7 +203,7 @@
                     </p>
 
                     <p class="mt-1 font-medium text-gray-900">
-                        {{ $booking->start_date->format('d M Y') }}
+                        {{ $booking->start_date?->format('d M Y') ?? 'Belum ditentukan' }}
                     </p>
                 </div>
 
@@ -207,7 +214,7 @@
                     </p>
 
                     <p class="mt-1 font-medium text-gray-900">
-                        {{ $booking->end_date->format('d M Y') }}
+                        {{ $booking->end_date?->format('d M Y') ?? 'Belum ditentukan' }}
                     </p>
                 </div>
 
@@ -218,7 +225,7 @@
                     </p>
 
                     <p class="mt-1 font-medium text-gray-900">
-                        {{ $booking->duration }} hari
+                        {{ $booking->duration !== null ? $booking->duration . ' hari' : '-' }}
                     </p>
                 </div>
 
@@ -229,7 +236,7 @@
                     </p>
 
                     <p class="mt-1 text-xl font-bold text-blue-700">
-                        Rp{{ number_format($booking->total_price, 0, ',', '.') }}
+                        {{ $booking->total_price !== null ? 'Rp' . number_format($booking->total_price, 0, ',', '.') : '-' }}
                     </p>
                 </div>
 

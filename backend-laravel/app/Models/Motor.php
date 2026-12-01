@@ -19,6 +19,7 @@ class Motor extends Model
         'price_per_day',
         'image',
         'description',
+        'description_en',
         'status',
     ];
 

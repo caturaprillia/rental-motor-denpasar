@@ -227,19 +227,35 @@
                 </div>
 
 
-                {{-- Description --}}
+                {{-- Description (Indonesia) --}}
                 <div>
 
                     <label class="mb-2 block text-sm font-medium text-gray-700">
-                        Deskripsi
+                        Deskripsi (Indonesia)
                     </label>
 
                     <textarea
                         name="description"
-                        rows="5"
-                        placeholder="Deskripsi motor..."
+                        rows="4"
+                        placeholder="Deskripsi motor dalam Bahasa Indonesia..."
                         class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     >{{ old('description') }}</textarea>
+
+                </div>
+
+                {{-- Description (English) --}}
+                <div>
+
+                    <label class="mb-2 block text-sm font-medium text-gray-700">
+                        Description (English)
+                    </label>
+
+                    <textarea
+                        name="description_en"
+                        rows="4"
+                        placeholder="Motorbike description in English..."
+                        class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >{{ old('description_en') }}</textarea>
 
                 </div>
 
